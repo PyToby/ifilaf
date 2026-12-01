@@ -1,5 +1,5 @@
 from datetime import datetime
-from flask import Blueprint, render_template, request, redirect, url_for, abort
+from flask import Blueprint, render_template, request, redirect, url_for, abort, session
 from flask_login import current_user, login_required
 from .models import Items, Image, User
 from .extensions import db, storage
@@ -51,7 +51,7 @@ def find_users_query(searched_string):
         query = query.filter(User.email.ilike(f"%{searched_string}%") | User.name.ilike(f"%{searched_string}%")).order_by(User.name)
     return query
 
-def get_next_items(list, position):
+def get_next_items(list, position=0):
 
     "returns next items from the list, format: list_part,more_available (bool), position "
 
@@ -329,8 +329,14 @@ def display_add_admin():
     if not current_user.is_admin:
         abort(403)
         
-    users = User.query.filter_by(is_admin=False).all()
-    return render_template('add_admin.html', current_user=current_user, users=users, search_query='')
+    session["list"]=User.query.filter_by(is_admin=False).all()
+    
+
+    users, more_items_available, position = get_next_items(session.get("user_list"))
+
+    session["position"] = position
+
+    return render_template('add_admin.html', current_user=current_user, users=users, more_items_available=more_items_available,search_query='')
 
 @view.route("/administration/add_admin/<int:user_id>")
 @login_required

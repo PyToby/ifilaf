@@ -12,3 +12,9 @@
   </div>
 </form>
 {%- endmacro %}
+
+{% macro load_next_button(href, display = True) -%}
+{% if display%}
+<a class = "btn" style = "align-self: center" href = {{href}} > Load more items</a>
+{%endif%}
+{%- endmacro %}

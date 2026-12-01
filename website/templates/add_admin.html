@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "components/account_management.html" import account_list_item_deletion, account_list_item_addition, account_list_item %}
-{% from "components/universal.html" import search_field %}
+{% from "components/universal.html" import search_field, load_next_button %}
 {% from "components/icons.html" import icon %}
 
 {% block content %}
@@ -17,5 +17,6 @@
         {{ account_list_item(user) }}
     {% endif %}
   {% endfor %}
+  load_next_button("",more_items_available)
 {% endif %}
 {% endblock %}
