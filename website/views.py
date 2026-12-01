@@ -223,6 +223,14 @@ def display_item_detail(item_id):
 
     saved = request.args.get('saved') == '1'
 
+    photos = Image.query.filter_by(item_id=item.id).all()
+    urls = []
+    for photo in photos:
+        urls.append(storage.bucket.get_public_url(photo.image_path))
+    
+    print(photos)
+    print(urls)
+    print(len(urls))
     return render_template(
         "item_detail.html",
         current_user=current_user,
@@ -236,6 +244,8 @@ def display_item_detail(item_id):
         submit_label='Save changes',
         show_contact=current_user.is_authenticated,
         flash_success='Changes saved.' if saved else None,
+        photos=urls if len(urls) > 1 else [],
+        photo=urls[0] if len(urls) == 1 else []
     )
 
 @view.route("/administration")
