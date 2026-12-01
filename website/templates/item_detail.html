@@ -47,11 +47,11 @@
 {% endif %}
 
 <div class="detail{% if editing %} detail--editing{% endif %}">
-  {%- set photos = [] -%}
-  {%- if item.photos is defined and item.photos -%}
-    {%- set photos = item.photos -%}
-  {%- elif item.photo -%}
-    {%- set photos = [item.photo] -%}
+  {%- set photo_list = [] -%}
+  {%- if photos -%}
+    {%- set photo_list = photos -%}
+  {%- elif photo -%}
+    {%- set photo_list = [photo] -%}
   {%- endif -%}
 
   <div class="d-media-col">
