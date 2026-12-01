@@ -126,6 +126,7 @@ a{ color:inherit }
 .btn--ghost{ border-color:var(--g200); font-weight:500 }
 .btn--lg{ height:46px; padding:0 22px; font-size:15px }
 .btn--block{ width:100% }
+.btn--load-more{ display:flex; width:fit-content; margin:24px auto 0 }
 @media (hover:hover) and (pointer:fine){
   .btn:hover{ border-color:var(--ink); background:var(--g50) }
   .btn--primary:hover{ background:#262626; border-color:#262626 }

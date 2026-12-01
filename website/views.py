@@ -8,7 +8,7 @@ import uuid
 view = Blueprint('view', __name__)
 
 CATEGORIES = ['Electronics', 'Clothing', 'Other']
-ITEMS_PER_ITERATION = 10
+ITEMS_PER_ITERATION = 2
 FILTERS=['All', 'Mine', 'Lost', 'Found', 'Archived']
 
 
@@ -53,18 +53,27 @@ def find_users_query(searched_string):
 
 def get_next_items(list, position=0):
 
-    "returns next items from the list, format: list_part,more_available (bool), position "
+    "returns next items from the list, format: list_part, more_available (bool), position "
 
     if position>=len(list):
         return None, False, position
     result = []
     start_position = position
-    while (position-start_position)<ITEMS_PER_ITERATION:
+    while (position-start_position)<=ITEMS_PER_ITERATION:
         if position>=len(list):
             return result,False, position
         result.append(list[position])
         position+=1
     return result,True,position
+
+def get_objects_from_ids(object_class,ids,query=None):
+    if query is None:
+        query = object_class.query
+
+    if ids is None or len(ids)==0:
+        return []
+    
+    return object_class.query.filter(object_class.id.in_(ids)).all()
     
 
 @view.route('/')
@@ -331,17 +340,22 @@ def delete_admin(user_id):
 @view.route("/administration/add_admin/")
 @login_required
 def display_add_admin():
+
     if not current_user.is_admin:
         abort(403)
         
-    session["list"]=User.query.filter_by(is_admin=False).all()
-    
+    user_ids = User.query.filter_by(is_admin=False).with_entities(User.id).all() #gets ids of all users that are not admins
+    user_ids = [user_id[0] for user_id in user_ids] #gets the ids from the tuples returned by the query
 
-    users, more_items_available, position = get_next_items(session.get("user_list"))
+    session["user_ids"] = user_ids
+
+    current_iteration_ids, more_items_available, position = get_next_items(user_ids)
 
     session["position"] = position
 
-    return render_template('add_admin.html', current_user=current_user, users=users, more_items_available=more_items_available,search_query='')
+    current_iteration_users = get_objects_from_ids(User,current_iteration_ids)
+
+    return render_template('add_admin.html', current_user=current_user, users=current_iteration_users, more_items_available=more_items_available,search_query='')
 
 @view.route("/administration/add_admin/<int:user_id>")
 @login_required

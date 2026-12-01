@@ -14,7 +14,7 @@
 {%- endmacro %}
 
 {% macro load_next_button(href, display = True) -%}
-{% if display%}
-<a class = "btn" style = "align-self: center" href = {{href}} > Load more items</a>
-{%endif%}
+{% if display %}
+<a class="btn btn--load-more" href="{{ href }}">Load more</a>
+{% endif %}
 {%- endmacro %}
