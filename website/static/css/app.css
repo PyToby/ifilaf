@@ -409,6 +409,20 @@ select{
 .dl dd{ margin:0; text-align:right; font-weight:500; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
 .link{ color:var(--ink); text-underline-offset:3px; text-decoration-thickness:1px; font-weight:500 }
 @media (hover:hover) and (pointer:fine){ .link:hover{ text-decoration-thickness:2px } }
+/* solved items are read-only: the detail's text is muted to show it */
+.detail--solved .d-title,
+.detail--solved .d-desc,
+.detail--solved .dl dt,
+.detail--solved .dl dd,
+.detail--solved .link{ color:var(--g400) }
+.detail--solved .dl .row{ border-bottom-color:var(--g300) }
+.detail--solved .tag{ background:var(--paper); border-color:var(--g300); color:var(--g400) }
+.detail--solved .tag--lost{ background:var(--g300); border-color:var(--g300); color:var(--paper) }
+.detail--solved .dmedia{ color:var(--g400) }
+.detail--solved .dmedia img,
+.detail--solved .gallery__thumb img{ filter:grayscale(1); opacity:.6 }
+.detail--solved .gallery__thumb.is-active{ border-color:var(--g300) }
+
 .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:24px }
 .actions form{ margin:0 }
 

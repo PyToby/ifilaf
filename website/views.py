@@ -146,6 +146,7 @@ def add_item():
                 name=name,
                 description=description,
                 type=type,
+                state='pending',
                 prize=prize,
                 date=date,
                 location=location,
@@ -158,6 +159,7 @@ def add_item():
                 name=name,
                 description=description,
                 type=type,
+                state='pending',
                 prize=prize,
                 date=date,
                 location=location,
@@ -237,6 +239,12 @@ def display_item_detail(item_id):
             return redirect(
                 url_for('view.display_item_detail', item_id=item.id, saved=1)
             )
+    markas = request.args.get('markas')
+    print(markas)
+    if markas:
+        item.state = markas
+        db.session.commit()
+        return redirect(url_for('view.display_item_detail', item_id=item.id))
 
     saved = request.args.get('saved') == '1'
 
@@ -244,10 +252,7 @@ def display_item_detail(item_id):
     urls = []
     for photo in photos:
         urls.append(storage.bucket.get_public_url(photo.image_path))
-    
-    print(photos)
-    print(urls)
-    print(len(urls))
+
     return render_template(
         "item_detail.html",
         current_user=current_user,

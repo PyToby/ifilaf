@@ -46,7 +46,7 @@
 </div>
 {% endif %}
 
-<div class="detail{% if editing %} detail--editing{% endif %}">
+<div class="detail{% if editing %} detail--editing{% endif %}{% if item.state == 'solved' %} detail--solved{% endif %}">
   {%- set photo_list = [] -%}
   {%- if photos -%}
     {%- set photo_list = photos -%}
@@ -130,13 +130,25 @@
     </dl>
 
     {% if can_edit %}
-    <div class="actions">
-      <a class="btn" href="{{ url_for('view.display_item_detail', item_id=item.id, edit=1) }}">
-        {{ icon('edit', 14) }}Edit item
-      </a>
-    </div>
-    {% endif %}
+      {% if item.state == 'pending' %}
+      <div class="actions">
+        <a class="btn" href="{{ url_for('view.display_item_detail', item_id=item.id, edit=1) }}">
+          {{ icon('edit', 14) }}Edit item
+        </a>
+      </div>
+      {% endif %}
+    <br>
+      {% if item.state == 'pending' %}
+        <a class="btn btn--primary" href="{{ url_for('view.display_item_detail', item_id=item.id, markas='solved') }}">
+          Mark as solved
+        </a>
+      {% else %}
+        <a class="btn btn--primary" href="{{ url_for('view.display_item_detail', item_id=item.id, markas='pending') }}">
+          Mark as pending
+        </a>
+      {% endif %}
 
+    {% endif %}
     {% endif %}
   </div>
 </div>
