@@ -51,6 +51,22 @@ def find_users_query(searched_string):
         query = query.filter(User.email.ilike(f"%{searched_string}%") | User.name.ilike(f"%{searched_string}%")).order_by(User.name)
     return query
 
+def get_next_items(list, position):
+
+    "returns next items from the list, format: list_part,more_available (bool), position "
+
+    if position>=len(list):
+        return None, False, position
+    result = []
+    start_position = position
+    while (position-start_position)<ITEMS_PER_ITERATION:
+        if position>=len(list):
+            return result,False, position
+        result.append(list[position])
+        position+=1
+    return result,True,position
+    
+
 @view.route('/')
 def home():
     """
