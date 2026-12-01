@@ -1,5 +1,5 @@
 from flask import Blueprint, redirect, url_for, flash, current_app
-from flask_login import login_user, logout_user
+from flask_login import login_user, logout_user, login_required
 from sqlalchemy.exc import SQLAlchemyError
 
 from .extensions import oauth, db
@@ -87,6 +87,7 @@ def callback():
         return redirect(url_for('view.home'))
 
 @auth.route('/logout', methods=['POST'])
+@login_required
 def logout():
     logout_user()
     return redirect(url_for('view.home'))
