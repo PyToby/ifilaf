@@ -12,6 +12,8 @@ class User(UserMixin, db.Model):
     name = db.Column(db.String(150), nullable=False)
     pfp = db.Column(db.String(300))
     is_admin = db.Column(db.Boolean, default=False)
+    firstname = db.Column(db.String(150), nullable=True)
+    surname = db.Column(db.String(150), nullable=True)
 
 
     items = db.relationship('Items', backref='owner', lazy=True)

@@ -51,9 +51,10 @@ def callback():
         name = (userinfo.get('name') or '').strip()
         parts = name.split(maxsplit=1)
 
-        firstname = parts[0] if parts else None
-        surname = parts[1] if len(parts) > 1 else None
+        name = (userinfo.get('name') or '').strip()
 
+        firstname = userinfo.get('given_name')
+        surname = userinfo.get('family_name')
 
         user = User.query.filter_by(email=email).first()
 
