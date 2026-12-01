@@ -146,7 +146,7 @@
     input.addEventListener('input', function () {
       window.clearTimeout(submitTimeout);
       submitTimeout = window.setTimeout(function () {
-        search.submit();
+        search.requestSubmit();
       }, 600);
     });
 
@@ -158,7 +158,7 @@
       e.preventDefault();
       window.clearTimeout(submitTimeout);
       input.value = '';
-      search.submit();
+      search.requestSubmit();
     });
   });
 

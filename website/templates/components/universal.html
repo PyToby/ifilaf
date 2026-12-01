@@ -1,8 +1,9 @@
 {#- Reusable GET search field. Usage: {{ search_field(value=filters.q) }} -#}
 {% from "components/icons.html" import icon %}
 
-{% macro search_field(name, action, placeholder='Search...',value='') -%}
-<form class="search" method="get" action = {{action}} role="search" style="margin-bottom: 1rem;">
+{% macro search_field(name, action, placeholder='Search...', value='', id='') -%}
+<form class="search" method="get" action="{{ action }}" role="search" style="margin-bottom: 1rem;"
+  {% if id %}id="{{ id }}" hx-get="{{ action }}" hx-target="#{{ id }}Results" hx-swap="innerHTML"{% endif %}>
   <div class="search__field">
     <span class="search__ico">{{ icon('search', 16) }}</span>
     <input type="search" name="{{ name }}" value="{{ value }}" placeholder="{{ placeholder }}" aria-label="{{ placeholder }}">
@@ -13,8 +14,8 @@
 </form>
 {%- endmacro %}
 
-{% macro load_next_button(href, display = True) -%}
+{% macro load_next_button(href, id, display = True) -%}
 {% if display %}
-<a class="btn btn--load-more" href="{{ href }}">Load more</a>
-{% endif %}
+<a class="btn btn--load-more" id="{{ id }}" hx-get="{{ href }}" hx-target="#{{ id }}" hx-swap="outerHTML" hx-trigger="click">Load more</a>
+{%- endif %}
 {%- endmacro %}
