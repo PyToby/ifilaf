@@ -74,6 +74,13 @@ def get_objects_from_ids(object_class,ids,query=None):
         return []
     
     return object_class.query.filter(object_class.id.in_(ids)).all()
+
+def get_ids_from_query(object_class,query = None):
+
+    if query == None:
+        query = object_class.query
+
+    return [obj.id for obj in object_class.query.with_entities(object_class.id).all()]
     
 
 @view.route('/')
@@ -288,7 +295,7 @@ def display_administration():
     if not current_user.is_admin:
         abort(403)
 
-    admins = User.query.filter_by(is_admin=True).order_by(User.name).all()
+    admins = User.query.filter_by(is_admin=True).order_by(User.surname).all()
     return render_template('administration/administration.html', current_user=current_user, admins=admins, search_query='')
 
 @view.route("/administration/search_admins")
@@ -320,7 +327,7 @@ def search_users():
     user_ids = find_users_query(query).filter_by(is_admin=False).with_entities(User.id).all()
     user_ids = [user_id[0] for user_id in user_ids]
 
-    session["user_ids"] = user_ids
+    session["list_items"] = user_ids
     
     current_iteration_ids, more_items_available, position = get_next_items(user_ids)
     
@@ -353,11 +360,12 @@ def display_add_admin():
 
     if not current_user.is_admin:
         abort(403)
-        
-    user_ids = User.query.filter_by(is_admin=False).with_entities(User.id).all() #gets ids of all users that are not admins
-    user_ids = [user_id[0] for user_id in user_ids] #gets the ids from the tuples returned by the query
 
-    session["user_ids"] = user_ids
+    user_query = User.query.filter_by(is_admin=False).order_by(User.surname)
+
+    user_ids = get_ids_from_query(User,user_query) #gets ids of all users that are not admins
+
+    session["list_items"] = user_ids
 
     current_iteration_ids, more_items_available, position = get_next_items(user_ids)
 
@@ -374,7 +382,7 @@ def load_more_users():
     if not current_user.is_admin:
         abort(403)
 
-    current_iteration_ids, more_items_available, position = get_next_items(session.get("user_ids"), session.get("position"))
+    current_iteration_ids, more_items_available, position = get_next_items(session.get("list_items"), session.get("position"))
 
     session["position"] = position
 
