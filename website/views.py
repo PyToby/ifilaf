@@ -73,14 +73,14 @@ def get_objects_from_ids(object_class,ids,query=None):
     if ids is None or len(ids)==0:
         return []
     
-    return object_class.query.filter(object_class.id.in_(ids)).all()
+    return query.filter(object_class.id.in_(ids)).all()
 
 def get_ids_from_query(object_class,query = None):
 
     if query == None:
         query = object_class.query
 
-    return [obj.id for obj in object_class.query.with_entities(object_class.id).all()]
+    return [ids[0] for ids in query.with_entities(object_class.id).all()]
     
 
 @view.route('/')
