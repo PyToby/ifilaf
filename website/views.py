@@ -295,8 +295,22 @@ def display_administration():
     if not current_user.is_admin:
         abort(403)
 
-    admins = User.query.filter_by(is_admin=True).order_by(User.surname).all()
-    return render_template('administration/administration.html', current_user=current_user, admins=admins, search_query='')
+    query = User.query.filter_by(is_admin=True).order_by(User.surname)
+
+    admin_ids = get_ids_from_query(User,query)
+
+    session["list_items"] = admin_ids
+
+    admins_ids, more_items_available, session["position"] = get_next_items(admin_ids)
+
+    admins = get_objects_from_ids(User,admins_ids)
+
+    return render_template('administration/administration.html', current_user=current_user, admins=admins, search_query='', more_items_available=more_items_available)
+
+@view.route("/administration/load_more_admins")
+@login_required
+def load_more_admins():
+    pass
 
 @view.route("/administration/search_admins")
 @login_required
@@ -311,7 +325,7 @@ def search_admins():
 
     users = find_users_query(query)
     admins = users.filter_by(is_admin=True).all()
-    return render_template('admininistration/administration.html', current_user=current_user, admins=admins, search_query=query)
+    return render_template('administration/administration.html', current_user=current_user, admins=admins, search_query=query)
 
 @view.route("/administration/search_users")
 @login_required

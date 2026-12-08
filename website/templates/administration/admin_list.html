@@ -1,0 +1,15 @@
+{% from "components/account_management.html" import account_list_item_deletion, account_list_item_addition, account_list_item %}
+{% from "components/universal.html" import load_next_button %}
+
+{% if not admins %}
+<p class="empty">No administrators found.</p>
+{% else %}
+{% for user in admins %}
+    {% if user.id != current_user.id %}
+        {{ account_list_item_deletion(user, url_for('view.display_add_admin', user_id=user.id)) }}
+    {% else %}
+        {{ account_list_item(user) }}
+    {% endif %}
+  {% endfor %}
+  {{load_next_button(url_for('view.load_more_admins'), "display_admins_list", more_items_available)}}
+{% endif %}
