@@ -658,3 +658,11 @@ main.is-enter{ animation:rise 240ms var(--ease-out) backwards }
         gap: 10px;
     }
 }
+
+.role-badge {
+    margin-left: 30px;
+    font-size: 1em;
+    opacity: 1;
+    vertical-align: middle;
+    color: #f50000;
+}

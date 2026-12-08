@@ -24,10 +24,10 @@ def categories_for(item):
 
 def can_edit_item(item):
     """
-    Only the owner or an admin may edit an item.
+    Only the owner or an admin or a moderator may edit an item.
     """
     return current_user.is_authenticated and (
-        current_user.is_admin or current_user.email == item.user_email
+        current_user.is_admin or current_user.email == item.user_email or current_user.is_moderator
     )
 
 

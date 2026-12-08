@@ -30,6 +30,14 @@
   <div class="nav__inner">
     <a class="wordmark" href="{{ url_for('view.home') }}">
       {{ wordmark|default('IFILAF') }}
+
+      {% if current_user.is_authenticated %}
+        {% if current_user.is_admin %}
+          <span class="role-badge">Role: Admin</span>
+        {% elif current_user.is_moderator %}
+          <span class="role-badge">Role: Moderator</span>
+        {% endif %}
+      {% endif %}
     </a>
 
     <div class="nav__right">
