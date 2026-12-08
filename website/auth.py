@@ -41,24 +41,17 @@ def callback():
             return redirect(url_for('view.home'))
 
         email = email.lower()
-   
-        if not email.endswith('@gjk.cz'):
-            flash('Přihlášení je povoleno pouze pomocí školního e-mailu @gjk.cz.', 'error')
-            return redirect(url_for('view.home'))
-
-
         user = User.query.filter_by(email=email).first()
         name = (userinfo.get('name') or '').strip()
-        parts = name.split(maxsplit=1)
-
-        name = (userinfo.get('name') or '').strip()
-
         firstname = userinfo.get('given_name')
         surname = userinfo.get('family_name')
 
         user = User.query.filter_by(email=email).first()
 
         if user is None:
+            if not email.endswith('@gjk.cz'):
+                flash('Přihlášení je povoleno pouze pomocí školního e-mailu @gjk.cz.', 'error')
+                return redirect(url_for('view.home'))
             user = User(
                 email=email,
                 name=name or email,
