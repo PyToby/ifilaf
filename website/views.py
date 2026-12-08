@@ -8,7 +8,7 @@ import uuid
 view = Blueprint('view', __name__)
 
 CATEGORIES = ['Electronics', 'Clothing', 'Other']
-ITEMS_PER_ITERATION = 1
+ITEMS_PER_ITERATION = 10
 FILTERS=['All', 'Mine', 'Lost', 'Found', 'Archived']
 
 
@@ -301,16 +301,24 @@ def display_administration():
 
     session["list_items"] = admin_ids
 
-    admins_ids, more_items_available, session["position"] = get_next_items(admin_ids)
+    current_iteration_ids, more_items_available, session["position"] = get_next_items(admin_ids)
 
-    admins = get_objects_from_ids(User,admins_ids)
+    admins = get_objects_from_ids(User,current_iteration_ids)
 
     return render_template('administration/administration.html', current_user=current_user, admins=admins, search_query='', more_items_available=more_items_available)
 
 @view.route("/administration/load_more_admins")
 @login_required
 def load_more_admins():
-    pass
+
+    if not current_user.is_admin:
+        abort(403)
+
+    current_iteration_ids, more_items_available, session["position"] = get_next_items(session.get("list_items"), session.get("position"))
+
+    admins = get_objects_from_ids(User,current_iteration_ids)
+
+    return render_template('administration/admin_list.html',admins=admins, more_items_available=more_items_available)
 
 @view.route("/administration/search_admins")
 @login_required
@@ -325,9 +333,9 @@ def search_admins():
 
     users = find_users_query(query)
     admins = users.filter_by(is_admin=True).all()
-    return render_template('administration/administration.html', current_user=current_user, admins=admins, search_query=query)
+    return render_template('administration/admin_list.html', current_user=current_user, admins=admins, search_query=query)
 
-@view.route("/administration/search_users")
+@view.route("/administration/add_admin/search_users")
 @login_required
 def search_users():
     """

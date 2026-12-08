@@ -6,7 +6,7 @@
 {% else %}
 {% for user in admins %}
     {% if user.id != current_user.id %}
-        {{ account_list_item_deletion(user, url_for('view.display_add_admin', user_id=user.id)) }}
+        {{ account_list_item_deletion(user, url_for('view.delete_admin', user_id=user.id)) }}
     {% else %}
         {{ account_list_item(user) }}
     {% endif %}

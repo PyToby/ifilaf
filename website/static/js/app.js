@@ -181,9 +181,8 @@
   });
 
   /* 5 — account management delete confirmation ------------------- */
-  document.querySelectorAll('a.account-list-item__delete[data-confirm]').forEach(function (link) {
-    link.addEventListener('click', function (e) {
-      if (!window.confirm(link.dataset.confirm)) e.preventDefault();
-    });
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a.account-list-item__delete[data-confirm]');
+    if (link && !window.confirm(link.dataset.confirm)) e.preventDefault();
   });
 })();
