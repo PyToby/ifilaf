@@ -374,7 +374,7 @@ def delete_admin(user_id):
 
     user.is_admin = 0
     db.session.commit()
-    return "", 204
+    return "", 200
 
 @view.route("/administration/add_admin/")
 @login_required
@@ -412,7 +412,7 @@ def load_more_users():
 
     return render_template('administration/add_administrators/add_admin_list.html',users=current_iteration_users, more_items_available=more_items_available)
 
-@view.route("/administration/add_admin/<int:user_id>")
+@view.route("/administration/add_admin/<int:user_id>", methods=["PATCH"])
 @login_required
 def add_admin(user_id):
     """
@@ -427,4 +427,4 @@ def add_admin(user_id):
 
     user.is_admin = 1
     db.session.commit()
-    return redirect(url_for('view.display_add_admin'))
+    return "", 200
