@@ -295,7 +295,7 @@ def display_administration():
     if current_user.is_admin < 2:
         abort(403)
 
-    query = User.query.filter_by(is_admin=True).order_by(User.surname)
+    query = User.query.filter(User.is_admin > 0).order_by(User.surname)
 
     admin_ids = get_ids_from_query(User,query)
 
@@ -332,7 +332,7 @@ def search_admins():
     query = request.args.get("search_for_admins", "")
 
     users = find_users_query(query)
-    admins = users.filter_by(is_admin=True).all()
+    admins = users.filter(User.is_admin > 0).all()
     return render_template('administration/admin_list.html', current_user=current_user, admins=admins, search_query=query)
 
 @view.route("/administration/add_admin/search_users")
