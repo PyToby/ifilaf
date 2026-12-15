@@ -346,7 +346,7 @@ def search_users():
 
     query = request.args.get("search_for_users", "")
 
-    user_ids = find_users_query(query).filter_by(is_admin=False).with_entities(User.id).all()
+    user_ids = find_users_query(query).filter(User.is_admin == 0).with_entities(User.id).all()
     user_ids = [user_id[0] for user_id in user_ids]
 
     session["list_items"] = user_ids
@@ -383,7 +383,7 @@ def display_add_admin():
     if current_user.is_admin < 2:
         abort(403)
 
-    user_query = User.query.filter_by(is_admin=False).order_by(User.surname)
+    user_query = User.query.filter(User.is_admin == 0).order_by(User.surname)
 
     user_ids = get_ids_from_query(User,user_query) #gets ids of all users that are not admins
 
