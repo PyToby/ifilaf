@@ -359,7 +359,7 @@ def search_users():
 
     return render_template('administration/add_administrators/add_admin_list.html', current_user=current_user, users=current_iteration_users, more_items_available=more_items_available,search_query='')
     
-@view.route("/administration/delete_admin/<int:user_id>")
+@view.route("/administration/delete_admin/<int:user_id>", methods=["DELETE"])
 @login_required
 def delete_admin(user_id):
     """
@@ -374,7 +374,7 @@ def delete_admin(user_id):
 
     user.is_admin = False
     db.session.commit()
-    return redirect(url_for('view.display_administration'))
+    return "", 204
 
 @view.route("/administration/add_admin/")
 @login_required
