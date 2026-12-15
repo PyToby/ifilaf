@@ -11,8 +11,7 @@ class User(UserMixin, db.Model):
     email = db.Column(db.String(150), unique=True, nullable=False)
     name = db.Column(db.String(150), nullable=False)
     pfp = db.Column(db.String(300))
-    is_admin = db.Column(db.Boolean, default=False)
-    is_moderator = db.Column(db.Boolean, default=False)
+    is_admin = db.Column(db.Integer, primary_key=True)
     firstname = db.Column(db.String(150), nullable=True)
     surname = db.Column(db.String(150), nullable=True)
 
