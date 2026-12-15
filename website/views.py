@@ -27,7 +27,7 @@ def can_edit_item(item):
     Only the owner or an admin or a moderator may edit an item.
     """
     return current_user.is_authenticated and (
-        current_user.email == item.user_email or current_user.is_moderator
+        current_user.email == item.user_email or current_user.is_admin
     )
 
 
@@ -292,7 +292,7 @@ def display_administration():
     """
     Route to display the administration page for editing admin accounts
     """
-    if not current_user.is_admin:
+    if current_user.is_admin < 2:
         abort(403)
 
     query = User.query.filter_by(is_admin=True).order_by(User.surname)
@@ -311,7 +311,7 @@ def display_administration():
 @login_required
 def load_more_admins():
 
-    if not current_user.is_admin:
+    if current_user.is_admin < 2:
         abort(403)
 
     current_iteration_ids, more_items_available, session["position"] = get_next_items(session.get("list_items"), session.get("position"))
@@ -326,7 +326,7 @@ def search_admins():
     """
     Route to search for administrators by email or name.
     """
-    if not current_user.is_admin:
+    if current_user.is_admin < 2:
         abort(403)
 
     query = request.args.get("search_for_admins", "")
@@ -341,7 +341,7 @@ def search_users():
     """
     Route to search for users by email or name.
     """
-    if not current_user.is_admin:
+    if current_user.is_admin < 2:
         abort(403)
 
     query = request.args.get("search_for_users", "")
@@ -365,14 +365,14 @@ def delete_admin(user_id):
     """
     Route to delete an admin account from the database
     """
-    if not current_user.is_admin:
+    if current_user.is_admin < 2:
         abort(403)
 
     user = User.query.get(user_id)
     if user is None or not user.is_admin:
         abort(404)
 
-    user.is_admin = False
+    user.is_admin = 0
     db.session.commit()
     return "", 204
 
@@ -380,7 +380,7 @@ def delete_admin(user_id):
 @login_required
 def display_add_admin():
 
-    if not current_user.is_admin:
+    if current_user.is_admin < 2:
         abort(403)
 
     user_query = User.query.filter_by(is_admin=False).order_by(User.surname)
@@ -401,7 +401,7 @@ def display_add_admin():
 @login_required
 def load_more_users():
 
-    if not current_user.is_admin:
+    if current_user.is_admin < 2:
         abort(403)
 
     current_iteration_ids, more_items_available, position = get_next_items(session.get("list_items"), session.get("position"))
@@ -418,13 +418,13 @@ def add_admin(user_id):
     """
     Route to add an admin account to the database
     """
-    if not current_user.is_admin:
+    if current_user.is_admin < 2:
         abort(403)
 
     user = User.query.get(user_id)
     if user is None or user.is_admin:
         abort(404)
 
-    user.is_admin = True
+    user.is_admin = 1
     db.session.commit()
     return redirect(url_for('view.display_add_admin'))
