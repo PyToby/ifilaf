@@ -32,9 +32,9 @@
       {{ wordmark|default('IFILAF') }}
 
       {% if current_user.is_authenticated %}
-        {% if current_user.is_admin %}
+        {% if current_user.is_admin > 1 %}
           <span class="role-badge">Role: Admin</span>
-        {% elif current_user.is_moderator %}
+        {% elif current_user.is_admin == 2  %}
           <span class="role-badge">Role: Moderator</span>
         {% endif %}
       {% endif %}
@@ -43,7 +43,7 @@
     <div class="nav__right">
       
       {% if current_user.is_authenticated %}
-      {% if current_user.is_admin %}
+      {% if current_user.is_admin > 1 %}
       <a class="btn" href="{{ url_for('view.display_administration') }}"> Administration </a>
       {% endif %}
       <a class="btn btn--primary" href="{{ url_for('view.add_item') }}">
