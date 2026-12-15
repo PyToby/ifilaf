@@ -144,11 +144,13 @@ a{ color:inherit }
   min-height:42px; border-bottom:1px solid var(--g200);
 }
 .account-list-item__name{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
-.account-list-item__delete{
+.account-list-item__delete,
+.account-list-item__add{
   flex:none; display:grid; place-items:center; width:32px; height:32px; padding:0;
   border:0; border-radius:var(--radius); background:transparent; color:var(--text-2); cursor:pointer;
 }
-.account-list-item__delete:hover{ background:var(--g100); color:var(--ink) }
+.account-list-item__delete:hover,
+.account-list-item__add:hover{ background:var(--g100); color:var(--ink) }
 
 /* ------------------------------------------------------------
    4. PAGE + FORM
