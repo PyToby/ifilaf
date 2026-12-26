@@ -33,6 +33,9 @@ class User(UserMixin, db.Model):
         else:
             return "Admin"
 
+    def get_short_role(self):
+        return self.get_role()[:1].upper()
+
 class Items(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(150), nullable=False)

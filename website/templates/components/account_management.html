@@ -1,13 +1,12 @@
 {% from "components/icons.html" import icon %}
 
 {% macro account_list_item_deletion(account,delete_url) -%}
-{% set role = account.get_role() %}
 <div class="account-list-item">
   <span class="account-list-item__name">{{ account.name }}</span>
   <span class="detail__text account-list-item__email">{{account.email}}</span>
   <span class="detail__text account-list-item__role">
-    <span class="account-list-item__role-full">{{ role }}</span>
-    <span class="account-list-item__role-mobile">{{ role[:1]|upper }}</span>
+    <span class="account-list-item__role-full">{{ account.get_role() }}</span>
+    <span class="account-list-item__role-mobile">{{ account.get_short_role() }}</span>
   </span>
   <a class="account-list-item__delete" hx-swap = "delete" hx-delete="{{ delete_url }}" hx-target= "closest .account-list-item"
      aria-label="Delete {{ account.name }}"

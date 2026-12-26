@@ -108,6 +108,7 @@ a{ color:inherit }
   border-bottom:1px solid var(--g200); margin-bottom:5px;
   overflow-wrap:anywhere; font-variant-numeric:tabular-nums;
 }
+.menu__role{ display:block; margin-top:5px; font-size:inherit; font-weight:400; letter-spacing:normal; text-transform:none }
 .menu__item{
   display:block; width:100%; text-align:left; background:none; border:0;
   border-radius:4px; padding:9px 10px; font-size:14px; font-weight:500; cursor:pointer;
@@ -675,12 +676,4 @@ main.is-enter{ animation:rise 240ms var(--ease-out) backwards }
         padding: 14px 12px 14px 16px;
         gap: 10px;
     }
-}
-
-.role-badge {
-    margin-left: 30px;
-    font-size: 0.95em;
-    opacity: 1;
-    color: #f50000;
-    line-height: 1;
 }
