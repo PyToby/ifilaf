@@ -25,6 +25,14 @@ class User(UserMixin, db.Model):
     def remove(self):
         db.session.delete(self)
 
+    def get_role(self):
+        if self.is_admin == 0:
+            return 'User'
+        elif self.is_admin == 1:
+            return "Moderator"
+        else:
+            return "Admin"
+
 class Items(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(150), nullable=False)

@@ -140,15 +140,22 @@ a{ color:inherit }
   .btn--ghost:hover{ border-color:var(--g400) }
 }
 .account-list-item{
-  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  display:flex; align-items:center; gap:1rem;
   min-height:42px; border-bottom:1px solid var(--g200);
 }
 .account-list-item__name{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.account-list-item__email{
+  min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-right:0;
+}
+.account-list-item__role{ flex:none; white-space:nowrap }
+.account-list-item__role-full{ display:none }
 .account-list-item__delete,
 .account-list-item__add{
   flex:none; display:grid; place-items:center; width:32px; height:32px; padding:0;
   border:0; border-radius:var(--radius); background:transparent; color:var(--text-2); cursor:pointer;
 }
+.account-list-item__delete,
+.account-list-item__add{ margin-left:auto }
 .account-list-item__delete:hover,
 .account-list-item__add:hover{ background:var(--g100); color:var(--ink) }
 
@@ -487,6 +494,8 @@ main.is-enter{ animation:rise 240ms var(--ease-out) backwards }
 @media (min-width:600px){
   main{ padding:26px 24px 88px }
   .nav__inner{ padding:0 24px }
+  .account-list-item__role-full{ display:inline }
+  .account-list-item__role-mobile{ display:none }
   .grid{ grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px }
   .card{ flex-direction:column; gap:0; padding:0 }
   .card__media{ width:100%; height:auto; aspect-ratio:3/2; flex:none; border:0; border-bottom:1px solid var(--g200); border-radius:0 }
