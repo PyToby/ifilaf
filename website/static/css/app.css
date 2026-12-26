@@ -87,6 +87,8 @@ a{ color:inherit }
 }
 
 .nav__right{ display:flex; align-items:center; gap:10px }
+.nav__admin-label--desktop{ display:none }
+.nav__admin-label--mobile{ display:inline }
 .nav__user{ position:relative }
 .nav__user > summary{ list-style:none; cursor:pointer }
 .nav__user > summary::-webkit-details-marker{ display:none }
@@ -495,6 +497,8 @@ main.is-enter{ animation:rise 240ms var(--ease-out) backwards }
 @media (min-width:600px){
   main{ padding:26px 24px 88px }
   .nav__inner{ padding:0 24px }
+  .nav__admin-label--desktop{ display:inline }
+  .nav__admin-label--mobile{ display:none }
   .account-list-item__role-full{ display:inline }
   .account-list-item__role-mobile{ display:none }
   .grid{ grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px }

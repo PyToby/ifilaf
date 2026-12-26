@@ -36,7 +36,10 @@
       
       {% if current_user.is_authenticated %}
       {% if current_user.is_admin > 1 %}
-      <a class="btn" href="{{ url_for('view.display_administration') }}"> Administration </a>
+      <a class="btn" href="{{ url_for('view.display_administration') }}">
+        <span class="nav__admin-label--desktop">Administration</span>
+        <span class="nav__admin-label--mobile">Admin menu</span>
+      </a>
       {% endif %}
       <a class="btn btn--primary" href="{{ url_for('view.add_item') }}">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
