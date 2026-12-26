@@ -447,3 +447,22 @@ def promote_admin(user_id):
 
     db.session.commit()
     return get_template_attribute('components/account_management.html', 'account_list_item_deletion')(user, url_for('view.delete_admin', user_id=user.id))
+
+@view.route("administration/edit_admin/<int:user_id>/demote", methods=["PATCH"])
+@login_required
+def demote_admin(user_id):
+    """
+    Route to demote an admin account to a moderator or admin account in the database
+    """
+    if current_user.is_admin < 2:
+        abort(403)
+
+    user = User.query.get(user_id)
+    if user is None or not user.is_admin:
+        abort(404)
+
+    if user.is_admin == 2:
+        user.is_admin = 1
+
+    db.session.commit()
+    return get_template_attribute('components/account_management.html', 'account_list_item_deletion')(user, url_for('view.delete_admin', user_id=user.id))

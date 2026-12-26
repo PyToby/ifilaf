@@ -11,12 +11,12 @@
   <div class="account-list-item__actions">
     {% if account.is_admin == 1 %}
         <button class="account-list-item__role-action" type="button"
-                aria-label="Promote {{ account.name }}" hx-target="closest .account-list-item" hx-swap="outerHTML" hx-patch="{{ url_for('view.promote_admin', user_id=account.id) }}">
+                aria-label="Promote {{ account.name }}" title="Promote" hx-target="closest .account-list-item" hx-swap="outerHTML" hx-patch="{{ url_for('view.promote_admin', user_id=account.id) }}">
           {{ icon('arrow-up', 16) }}
         </button>
       {% else %}
         <button class="account-list-item__role-action" type="button"
-                aria-label="Demote {{ account.name }}" hx-target="closest .account-list-item" hx-swap="outerHTML">
+                aria-label="Demote {{ account.name }}" title="Demote" hx-target="closest .account-list-item" hx-swap="outerHTML" hx-patch="{{ url_for('view.demote_admin', user_id=account.id) }}">
           {{ icon('arrow-down', 16) }}
         </button>
       {% endif %}
@@ -43,7 +43,7 @@
 {% macro account_list_item(account) -%}
 <div class="account-list-item">
   <span class="account-list-item__name">{{ account.name }}</span>
-  <span class="detail__text"> {{account.email}}</span>
+  <span class="detail__text account-list-item__email">{{account.email}}</span>
 </div>
 {%- endmacro %}
 
