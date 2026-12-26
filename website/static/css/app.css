@@ -144,10 +144,10 @@ a{ color:inherit }
   min-height:42px; border-bottom:1px solid var(--g200);
 }
 .account-list-item__name{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
-.account-list-item__email{
+.account-list-item .account-list-item__email{
   min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-right:0;
 }
-.account-list-item__role{ flex:none; white-space:nowrap }
+.account-list-item .account-list-item__role{ flex:none; margin-right:0; white-space:nowrap }
 .account-list-item__role-full{ display:none }
 .account-list-item__delete,
 .account-list-item__add{
