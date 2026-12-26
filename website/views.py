@@ -1,5 +1,5 @@
 from datetime import datetime
-from flask import Blueprint, render_template, request, redirect, url_for, abort, session
+from flask import Blueprint, render_template, request, redirect, url_for, abort, session, get_template_attribute
 from flask_login import current_user, login_required
 from .models import Items, Image, User
 from .extensions import db, storage
@@ -428,3 +428,22 @@ def add_admin(user_id):
     user.is_admin = 1
     db.session.commit()
     return "", 200
+
+@view.route("administration/edit_admin/<int:user_id>/promote", methods=["PATCH"])
+@login_required
+def promote_admin(user_id):
+    """
+    Route to promote an admin account to a moderator or admin account in the database
+    """
+    if current_user.is_admin < 2:
+        abort(403)
+
+    user = User.query.get(user_id)
+    if user is None or not user.is_admin:
+        abort(404)
+
+    if user.is_admin == 1:
+        user.is_admin = 2
+
+    db.session.commit()
+    return get_template_attribute('components/account_management.html', 'account_list_item_deletion')(user, url_for('view.delete_admin', user_id=user.id))

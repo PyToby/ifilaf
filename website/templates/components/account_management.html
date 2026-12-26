@@ -8,11 +8,24 @@
     <span class="account-list-item__role-full">{{ account.get_role() }}</span>
     <span class="account-list-item__role-mobile">{{ account.get_short_role() }}</span>
   </span>
-  <a class="account-list-item__delete" hx-swap = "delete" hx-delete="{{ delete_url }}" hx-target= "closest .account-list-item"
-     aria-label="Delete {{ account.name }}"
-     data-confirm="Remove {{ account.name }} as an administrator?">
-    {{ icon('x', 16) }}
-  </a>
+  <div class="account-list-item__actions">
+    {% if account.is_admin == 1 %}
+        <button class="account-list-item__role-action" type="button"
+                aria-label="Promote {{ account.name }}" hx-target="closest .account-list-item" hx-swap="outerHTML" hx-patch="{{ url_for('view.promote_admin', user_id=account.id) }}">
+          {{ icon('arrow-up', 16) }}
+        </button>
+      {% else %}
+        <button class="account-list-item__role-action" type="button"
+                aria-label="Demote {{ account.name }}" hx-target="closest .account-list-item" hx-swap="outerHTML">
+          {{ icon('arrow-down', 16) }}
+        </button>
+      {% endif %}
+    <a class="account-list-item__delete" hx-swap = "delete" hx-delete="{{ delete_url }}" hx-target= "closest .account-list-item"
+       aria-label="Delete {{ account.name }}"
+       data-confirm="Remove {{ account.name }} as an administrator?">
+      {{ icon('x', 16) }}
+    </a>
+  </div>
 </div>
   {%- endmacro %}
 
