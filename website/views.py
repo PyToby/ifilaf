@@ -90,14 +90,15 @@ def home():
     """
     filter_type = request.args.get('filter')
     if filter_type is None or filter_type == 'all':
-        items = Items.query.all()
+        items = Items.query
     elif filter_type in ['lost', 'found']:
-        items = Items.query.filter_by(type=filter_type).all()
+        items = Items.query.filter_by(type=filter_type)
     elif filter_type == 'archived':
-        items = Items.query.filter_by(state='archived').all()
+        items = Items.query.filter_by(state='archived')
     elif filter_type == 'mine':
-        items = Items.query.filter_by(user_email=current_user.email).all()
+        items = Items.query.filter_by(user_email=current_user.email)
 
+    items = items.order_by(Items.created_at.desc()).all()
 
     if current_user.is_authenticated:
         print(f'Current user: {current_user.is_authenticated}')
