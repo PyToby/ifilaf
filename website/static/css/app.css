@@ -126,7 +126,7 @@ a{ color:inherit }
 }
 .administration-menu-option{
   display:flex; flex:0 1 auto; align-items:center; gap:12px; min-width:0;
-  width:fit-content; max-width:100%;
+  width:fit-content; max-width:min(100%, 380px);
   padding:14px; border:1px solid var(--g200); border-radius:var(--radius);
   background:var(--paper); color:var(--ink); text-decoration:none;
   transition:transform 150ms var(--ease-out), border-color 150ms var(--ease-out),
@@ -136,14 +136,13 @@ a{ color:inherit }
   flex:none; width:38px; height:38px; display:grid; place-items:center;
   border-radius:var(--radius); background:var(--g100); color:var(--text-2);
 }
-.administration-menu-option__content{ display:flex; flex-direction:column; min-width:0; max-width:50ch; gap:2px }
+.administration-menu-option__content{ display:flex; flex-direction:column; min-width:0; max-width:100%; gap:2px }
 .administration-menu-option__label{
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
   font-size:14px; font-weight:600;
 }
 .administration-menu-option__description{
-  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
-  overflow:hidden; overflow-wrap:anywhere;
+  white-space:normal; overflow-wrap:anywhere;
   color:var(--text-2); font-size:12.5px; line-height:1.4;
 }
 @media (hover:hover) and (pointer:fine){
@@ -530,6 +529,12 @@ main.is-enter{ animation:rise 240ms var(--ease-out) backwards }
 /* ------------------------------------------------------------
    10. RESPONSIVE
    ------------------------------------------------------------ */
+
+@media(min-width:400px){
+    .nav__admin-label--desktop{ display:inline }
+    .nav__admin-label--mobile{ display:none }
+}
+
 @media (min-width:600px){
   main{ padding:26px 24px 88px }
   .nav__inner{ padding:0 24px }
@@ -540,8 +545,6 @@ main.is-enter{ animation:rise 240ms var(--ease-out) backwards }
   .account-list-item__role{ text-align:left }
   .account-list-item__actions,
   .account-list-item__add{ grid-column:5 }
-  .nav__admin-label--desktop{ display:inline }
-  .nav__admin-label--mobile{ display:none }
   .account-list-item__role-full{ display:inline }
   .account-list-item__role-mobile{ display:none }
   .grid{ grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px }
