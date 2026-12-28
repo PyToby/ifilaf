@@ -500,6 +500,13 @@ main.is-enter{ animation:rise 240ms var(--ease-out) backwards }
 @media (min-width:600px){
   main{ padding:26px 24px 88px }
   .nav__inner{ padding:0 24px }
+  .account-list-item{
+    display:grid;
+    grid-template-columns:12rem minmax(8rem, 16rem) auto minmax(0, 1fr) auto;
+  }
+  .account-list-item__role{ text-align:left }
+  .account-list-item__actions,
+  .account-list-item__add{ grid-column:5 }
   .nav__admin-label--desktop{ display:inline }
   .nav__admin-label--mobile{ display:none }
   .account-list-item__role-full{ display:inline }
