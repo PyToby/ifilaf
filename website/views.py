@@ -311,7 +311,7 @@ def display_admin_menu():
 @view.route("/administration")
 @login_required
 def display_administration():
-    
+
     if current_user.is_admin < 2:
         abort(403)
 
@@ -456,7 +456,7 @@ def promote_admin(user_id):
         user.is_admin = 2
 
     db.session.commit()
-    return get_template_attribute('components/administration/account_management.html', 'account_list_item_deletion')(user, url_for('view.delete_admin', user_id=user.id))
+    return get_template_attribute('components/administration/account_management.html', 'account_list_item_role_manage_role_delete_button')(user, url_for('view.delete_admin', user_id=user.id))
 
 @view.route("administration/edit_admin/<int:user_id>/demote", methods=["PATCH"])
 @login_required
@@ -475,4 +475,4 @@ def demote_admin(user_id):
         user.is_admin = 1
 
     db.session.commit()
-    return get_template_attribute('components/administration/account_management.html', 'account_list_item_deletion')(user, url_for('view.delete_admin', user_id=user.id))
+    return get_template_attribute('components/administration/account_management.html', 'account_list_item_role_manage_role_delete_button')(user, url_for('view.delete_admin', user_id=user.id))

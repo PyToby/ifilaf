@@ -1,49 +1,92 @@
 {% from "components/icons.html" import icon %}
 
-{% macro account_list_item_deletion(account,delete_url) -%}
-<div class="account-list-item">
-  <span class="account-list-item__name">{{ account.name }}</span>
-  <span class="detail__text account-list-item__email">{{account.email}}</span>
-  <span class="detail__text account-list-item__role">
+{% macro role(account) -%}
+<span class="detail__text account-list-item__role">
     <span class="account-list-item__role-full">{{ account.get_role() }}</span>
     <span class="account-list-item__role-mobile">{{ account.get_short_role() }}</span>
   </span>
-  <div class="account-list-item__actions">
-    {% if account.is_admin == 1 %}
-        <button class="account-list-item__role-action" type="button"
-                aria-label="Promote {{ account.name }}" title="Promote" hx-target="closest .account-list-item" hx-swap="outerHTML" hx-patch="{{ url_for('view.promote_admin', user_id=account.id) }}">
-          {{ icon('arrow-up', 16) }}
-        </button>
-      {% else %}
-        <button class="account-list-item__role-action" type="button"
-                aria-label="Demote {{ account.name }}" title="Demote" hx-target="closest .account-list-item" hx-swap="outerHTML" hx-patch="{{ url_for('view.demote_admin', user_id=account.id) }}">
-          {{ icon('arrow-down', 16) }}
-        </button>
-      {% endif %}
-    <a class="account-list-item__delete" hx-swap = "delete" hx-delete="{{ delete_url }}" hx-target= "closest .account-list-item"
-       aria-label="Delete {{ account.name }}"
-       data-confirm="Remove {{ account.name }} as an administrator?">
-      {{ icon('x', 16) }}
-    </a>
-  </div>
-</div>
-  {%- endmacro %}
-
-{% macro account_list_item_addition(account,add_url) -%}
-<div class="account-list-item">
-  <span class="account-list-item__name">{{ account.name }}</span>
-  <span class="detail__text account-list-item__email">{{account.email}}</span>
-  <a class="account-list-item__add" hx-swap="delete" hx-patch="{{add_url}}" hx-target="closest .account-list-item"
-     aria-label="Add {{ account.name }}">
-    {{ icon('plus', 16) }}
-  </a>
-</div>
 {%- endmacro %}
+
+{%macro manage_role(account) -%}
+{% if account.is_admin == 1 %}
+    <button class="account-list-item__role-action" type="button"
+            aria-label="Promote {{ account.name }}" title="Promote" hx-target="closest .account-list-item" hx-swap="outerHTML" hx-patch="{{ url_for('view.promote_admin', user_id=account.id) }}">
+      {{ icon('arrow-up', 16) }}
+    </button>
+  {% else %}
+    <button class="account-list-item__role-action" type="button"
+            aria-label="Demote {{ account.name }}" title="Demote" hx-target="closest .account-list-item" hx-swap="outerHTML" hx-patch="{{ url_for('view.demote_admin', user_id=account.id) }}">
+      {{ icon('arrow-down', 16) }}
+    </button>
+  {% endif %}
+{%- endmacro %}
+
+{% macro edit_button(account, edit_url) -%}
+<a class="account-list-item__edit" hx-swap="delete" hx-patch="{{edit_url}}" hx-target="closest .account-list-item"
+   aria-label="Edit {{ account.name }}">
+  {{ icon('edit', 16) }}
+</a>
+{%- endmacro %}
+
+{% macro add_button(account, add_url) -%}
+<a class="account-list-item__add" hx-swap="delete" hx-patch="{{add_url}}" hx-target="closest .account-list-item"
+   aria-label="Add {{ account.name }}">
+  {{ icon('plus', 16) }}
+</a>
+{%- endmacro %}
+
+{% macro delete_button(account, delete_url) -%}
+<a class="account-list-item__delete" hx-swap = "delete" hx-delete="{{ delete_url }}" hx-target= "closest .account-list-item"
+   aria-label="Delete {{ account.name }}"
+   data-confirm="Remove {{ account.name }} as an administrator?">
+  {{ icon('x', 16) }}
+</a>
+{%- endmacro %}
+
+
+
+
+
+
+
+
+
 
 {% macro account_list_item(account) -%}
 <div class="account-list-item">
   <span class="account-list-item__name">{{ account.name }}</span>
   <span class="detail__text account-list-item__email">{{account.email}}</span>
+  {% if caller is defined %}
+        {{ caller() }}
+        {% endif %}
 </div>
 {%- endmacro %}
 
+
+
+
+{% macro account_list_item_add_button(account,add_url) -%}
+
+{% call account_list_item(account) %}
+    {{ add_button(account, add_url) }}
+ {% endcall %}
+
+{%- endmacro %}
+
+
+{% macro account_list_item_role_manage_role_delete_button(account, delete_url) -%}
+ {% call account_list_item(account) %}
+    {{ role(account) }}
+    <div class="account-list-item__actions">
+      {{ manage_role(account) }}
+      {{ delete_button(account, delete_url) }}
+    </div>
+ {% endcall %}
+{%- endmacro %}
+
+{% macro account_list_item_role_edit_button(account, add_url) -%}
+  {% call account_list_item(account) %}
+      {{ role(account) }}
+      {{ edit_button(account, edit_url) }}
+  {% endcall %}
+  {%- endmacro %}
