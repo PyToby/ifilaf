@@ -476,3 +476,24 @@ def demote_admin(user_id):
 
     db.session.commit()
     return get_template_attribute('components/administration/account_management.html', 'account_list_item_role_manage_role_delete_button')(user, url_for('view.delete_admin', user_id=user.id))
+
+@view.route("/administration/users")
+@login_required
+def display_users():
+    """
+    Route to display the user management page for editing user accounts
+    """
+    if current_user.is_admin < 2:
+        abort(403)
+
+    query = User.query.filter(User.is_admin == 0).order_by(User.surname)
+
+    user_ids = get_ids_from_query(User,query)
+
+    session["list_items"] = user_ids
+
+    current_iteration_ids, more_items_available, session["position"] = get_next_items(user_ids)
+
+    users = get_objects_from_ids(User,current_iteration_ids)
+
+    return render_template('administration/users/users.html', current_user=current_user, users=users, search_query='', more_items_available=more_items_available)

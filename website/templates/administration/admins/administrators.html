@@ -2,12 +2,16 @@
 {% from "components/administration/account_management.html" import account_list_item_role_manage_role_delete_button, account_list_item_add_button, account_list_item %}
 {% from "components/list.html" import search_field %}
 {% from "components/icons.html" import icon %}
+{% from "components/universal.html" import page_title, back_link %}
 
 {% block content %}
-<a class="back" href="{{ url_for('view.display_administration') }}">{{ icon('back', 14) }}Administration</a>
+{{ back_link("Administration", url_for('view.display_administration')) }}
+{% call page_title("Administrators") %}
 <div style="display:flex;">
-<h1 class="page-title" style="margin-right:1rem">Administrators</h1>
-<a class = 'btn' href="{{ url_for('view.display_add_admin') }}">Add administrators</a></div>
+    <a class = 'btn' href="{{ url_for('view.display_add_admin') }}">Add administrators</a>
+</div>
+
+{% endcall %}
 {{ search_field("search_for_admins", url_for('view.search_admins'), "Search for administrators", search_query, id="SearchAdminsAdminField") }}
 <div id="SearchAdminsAdminFieldResults">
     {% include "components/administration/admins/admin_list.html" %}</div>

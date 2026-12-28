@@ -2,10 +2,11 @@
 {% from "components/administration/account_management.html" import account_list_item_role_manage_role_delete_button, account_list_item_add_button, account_list_item %}
 {% from "components/list.html" import search_field%}
 {% from "components/icons.html" import icon %}
+{% from "components/universal.html" import page_title, back_link %}
 
 {% block content %}
-<a class="back" href="{{ url_for('view.display_administration') }}">{{ icon('back', 14) }}Administrators</a>
-<h1 class="page-title" style="margin-right:1rem">Add administrators</h1>
+{{ back_link("Administrators", url_for('view.display_administration')) }}
+{{ page_title("Add administrators") }}
 {{ search_field("search_for_users", url_for('view.search_users'), "Search for users", search_query, id="SearchUsersAdminField") }}
 <div id="SearchUsersAdminFieldResults">
     {% include "components/administration/admins/add_admin/add_admin_list.html" %}

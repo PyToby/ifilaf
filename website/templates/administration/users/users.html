@@ -1,5 +1,10 @@
 {% extends "base.html" %}
 
-{% from %}
 
 {% block content %}
+{{ back_link("Administration", url_for('view.display_administration')) }}
+{{ page_title("Users") }}
+
+
+
+{% endblock %}

@@ -1,0 +1,13 @@
+{% from "components/icons.html" import icon %}
+
+{% macro page_title(title) -%}
+    <h1 class="page-title">{{ title }} 
+        {% if caller is defined %}
+            {{ caller() }}
+        {% endif %}
+    </h1>
+    {% endmacro %}
+
+{% macro back_link(label, url) -%}
+    <a class="back" href="{{ url }}">{{ icon('back', 14) }}{{ label }}</a>
+    {% endmacro %}
