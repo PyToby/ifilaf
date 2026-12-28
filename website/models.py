@@ -2,7 +2,7 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
 #from sqlalchemy_imageattach.entity import Image, image_attachment
-from datetime import datetime 
+from datetime import datetime, timezone
 
 from .extensions import db
 
@@ -48,7 +48,7 @@ class Items(db.Model):
     state = db.Column(db.String(150), nullable=True) #Pending, Closed, Archived 
     location = db.Column(db.String(300), nullable=True) # found location
     current_location = db.Column(db.String(300), nullable=True) # where the item is now, only for found type
-
+    created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc)) #timestamp
     images = db.relationship('Image', backref='item', lazy=True)
 
 class Image(db.Model):
