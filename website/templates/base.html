@@ -38,7 +38,7 @@
       {% if current_user.is_admin > 1 %}
       <a class="btn" href="{{ url_for('view.display_administration') }}">
         <span class="nav__admin-label--desktop">Administration</span>
-        <span class="nav__admin-label--mobile">Admin menu</span>
+        <span class="nav__admin-label--mobile">Admin</span>
       </a>
       {% endif %}
       <a class="btn btn--primary" href="{{ url_for('view.add_item') }}">
