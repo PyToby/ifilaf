@@ -30,11 +30,12 @@
 {% from "components/icons.html" import icon %}
 {% from "components/format.html" import fmt_full, dt_attr %}
 {% from "components/item_form.html" import item_form %}
+{% from "components/universal.html" import back_link %}
 
 {% block title %}{{ item.name }} — {{ wordmark|default('IFILAF') }}{% endblock %}
 
 {% block content %}
-<a class="back" href="{{ url_for('view.home') }}">{{ icon('back', 14) }}Items</a>
+{{ back_link("Items", url_for('view.home')) }}
 
 {% if flash_success %}
 <div class="notice" role="status" tabindex="-1">
