@@ -287,7 +287,7 @@ def display_item_detail(item_id):
         photo=urls[0] if len(urls) == 1 else []
     )
 
-@view.route("/administration")
+@view.route("/administration/admins")
 @login_required
 def display_administration():
     """
@@ -306,9 +306,9 @@ def display_administration():
 
     admins = get_objects_from_ids(User,current_iteration_ids)
 
-    return render_template('administration/administration.html', current_user=current_user, admins=admins, search_query='', more_items_available=more_items_available)
+    return render_template('administration/admins/administrators.html', current_user=current_user, admins=admins, search_query='', more_items_available=more_items_available)
 
-@view.route("/administration/load_more_admins")
+@view.route("/administration/admins/load_more_admins")
 @login_required
 def load_more_admins():
 
@@ -319,9 +319,9 @@ def load_more_admins():
 
     admins = get_objects_from_ids(User,current_iteration_ids)
 
-    return render_template('administration/admin_list.html',admins=admins, more_items_available=more_items_available)
+    return render_template('components/administration/admins/admin_list.html',admins=admins, more_items_available=more_items_available)
 
-@view.route("/administration/search_admins")
+@view.route("/administration/admins/search_admins")
 @login_required
 def search_admins():
     """
@@ -334,9 +334,9 @@ def search_admins():
 
     users = find_users_query(query)
     admins = users.filter(User.is_admin > 0).all()
-    return render_template('administration/admin_list.html', current_user=current_user, admins=admins, search_query=query)
+    return render_template('components/administration/admins/admin_list.html', current_user=current_user, admins=admins, search_query=query)
 
-@view.route("/administration/add_admin/search_users")
+@view.route("/administration/admins/add_admin/search_users")
 @login_required
 def search_users():
     """
@@ -358,9 +358,9 @@ def search_users():
 
     current_iteration_users = get_objects_from_ids(User,current_iteration_ids)
 
-    return render_template('administration/add_administrators/add_admin_list.html', current_user=current_user, users=current_iteration_users, more_items_available=more_items_available,search_query='')
+    return render_template('components/administration/admins/add_admin/add_admin_list.html', current_user=current_user, users=current_iteration_users, more_items_available=more_items_available,search_query='')
     
-@view.route("/administration/delete_admin/<int:user_id>", methods=["DELETE"])
+@view.route("/administration/admins/delete_admin/<int:user_id>", methods=["DELETE"])
 @login_required
 def delete_admin(user_id):
     """
@@ -377,7 +377,7 @@ def delete_admin(user_id):
     db.session.commit()
     return "", 200
 
-@view.route("/administration/add_admin/")
+@view.route("/administration/admins/add_admin/")
 @login_required
 def display_add_admin():
 
@@ -396,9 +396,9 @@ def display_add_admin():
 
     current_iteration_users = get_objects_from_ids(User,current_iteration_ids)
 
-    return render_template('administration/add_administrators/add_admin.html', current_user=current_user, users=current_iteration_users, more_items_available=more_items_available,search_query='')
+    return render_template('administration/admins/add_administrators/add_admin.html', current_user=current_user, users=current_iteration_users, more_items_available=more_items_available,search_query='')
 
-@view.route("/administration/load_more_users")
+@view.route("/administration/admins/load_more_users")
 @login_required
 def load_more_users():
 
@@ -411,9 +411,9 @@ def load_more_users():
 
     current_iteration_users = get_objects_from_ids(User,current_iteration_ids)
 
-    return render_template('administration/add_administrators/add_admin_list.html',users=current_iteration_users, more_items_available=more_items_available)
+    return render_template('components/administration/admins/add_admin/add_admin_list.html',users=current_iteration_users, more_items_available=more_items_available)
 
-@view.route("/administration/add_admin/<int:user_id>", methods=["PATCH"])
+@view.route("/administration/admins/add_admin/<int:user_id>", methods=["PATCH"])
 @login_required
 def add_admin(user_id):
     """
