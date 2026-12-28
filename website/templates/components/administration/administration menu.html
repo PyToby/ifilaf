@@ -1,0 +1,13 @@
+{% from "components/icons.html" import icon %}
+
+{% macro administration_menu_option_button(label, href, icon_name, description = "") -%}
+<a class="administration-menu-option" href="{{ href }}">
+  <span class="administration-menu-option__icon">{{ icon(icon_name, 20) }}</span>
+  <span class="administration-menu-option__content">
+    <span class="administration-menu-option__label">{{ label }}</span>
+    {% if description %}
+      <span class="administration-menu-option__description">{{ description }}</span>
+    {% endif %}
+  </span>
+</a>
+{%- endmacro %}

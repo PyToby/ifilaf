@@ -289,7 +289,7 @@ def display_item_detail(item_id):
 
 @view.route("/administration/admins")
 @login_required
-def display_administration():
+def display_admin_menu():
     """
     Route to display the administration page for editing admin accounts
     """
@@ -307,6 +307,15 @@ def display_administration():
     admins = get_objects_from_ids(User,current_iteration_ids)
 
     return render_template('administration/admins/administrators.html', current_user=current_user, admins=admins, search_query='', more_items_available=more_items_available)
+
+@view.route("/administration")
+@login_required
+def display_administration():
+    
+    if current_user.is_admin < 2:
+        abort(403)
+
+    return render_template('administration/administration.html', current_user=current_user)
 
 @view.route("/administration/admins/load_more_admins")
 @login_required
