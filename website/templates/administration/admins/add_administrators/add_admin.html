@@ -5,9 +5,9 @@
 {% from "components/universal.html" import page_title, back_link %}
 
 {% block content %}
-{{ back_link("Administrators", url_for('view.display_administration')) }}
+{{ back_link("Administrators", url_for('view.display_admins')) }}
 {{ page_title("Add administrators") }}
-{{ search_field("search_for_users", url_for('view.search_users'), "Search for users", search_query, id="SearchUsersAdminField") }}
+{{ search_field("search_for_users", url_for('view.search_non_admins'), "Search for users", search_query, id="SearchUsersAdminField") }}
 <div id="SearchUsersAdminFieldResults">
     {% include "components/administration/admins/add_admin/add_admin_list.html" %}
 </div>

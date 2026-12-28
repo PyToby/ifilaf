@@ -126,7 +126,7 @@ a{ color:inherit }
 }
 .administration-menu-option{
   display:flex; flex:0 1 auto; align-items:center; gap:12px; min-width:0;
-  width:fit-content; max-width:min(100%, 380px);
+  width:fit-content; max-width:min(100%, 333px);
   padding:14px; border:1px solid var(--g200); border-radius:var(--radius);
   background:var(--paper); color:var(--ink); text-decoration:none;
   transition:transform 150ms var(--ease-out), border-color 150ms var(--ease-out),
@@ -489,6 +489,7 @@ select{
   .detail--editing .dmedia{ position:sticky; top:calc(var(--nav-h) + 20px) }
 }
 
+
 /* ------------------------------------------------------------
    8. LOGIN
    ------------------------------------------------------------ */
@@ -530,19 +531,33 @@ main.is-enter{ animation:rise 240ms var(--ease-out) backwards }
    10. RESPONSIVE
    ------------------------------------------------------------ */
 
+.you__account-list-item-role-title--mobile{ display:block }
+.you__account-list-item-role-title--desktop{ display:none }
+
 @media(min-width:400px){
-    .nav__admin-label--desktop{ display:inline }
-    .nav__admin-label--mobile{ display:none }
+    .nav__admin-label--desktop{ display:none }
+    .nav__admin-label--mobile{ display:inline }
+}
+
+@media (min-width:440px){
+  main{ padding:22px 20px 76px }
+  .nav__inner{ padding:0 20px }
+  .nav__admin-label--desktop{ display:inline }
+  .nav__admin-label--mobile{ display:none }
+  .account-list-item__name{ margin-right:20px }
 }
 
 @media (min-width:600px){
   main{ padding:26px 24px 88px }
+  .you__account-list-item-role-title--mobile{display:none}
+  .you__account-list-item-role-title--desktop{display:block}
   .nav__inner{ padding:0 24px }
   .account-list-item{
     display:grid;
-    grid-template-columns:12rem minmax(8rem, 16rem) auto minmax(0, 1fr) auto;
+    grid-template-columns:12rem 14rem auto minmax(0, 1fr) auto;
   }
-  .account-list-item__role{ text-align:left }
+  .account-list-item__role,
+  .account-list-item__custom-text{ justify-self:start; margin-right:0; text-align:left }
   .account-list-item__actions,
   .account-list-item__add{ grid-column:5 }
   .account-list-item__role-full{ display:inline }
@@ -553,6 +568,9 @@ main.is-enter{ animation:rise 240ms var(--ease-out) backwards }
   .card__media svg{ width:36px; height:36px }
   .card__body{ padding:14px 15px 16px; gap:8px; justify-content:flex-start }
   .search{ flex:0 0 236px; order:0; margin-left:auto }
+}
+@media (min-width:600px) and (max-width:699px){
+  .account-list-item{ grid-template-columns:12rem 9.5rem auto minmax(0, 1fr) auto }
 }
 @media (min-width:880px){
   main{ padding:32px 32px 96px }
@@ -727,3 +745,4 @@ main.is-enter{ animation:rise 240ms var(--ease-out) backwards }
         gap: 10px;
     }
 }
+

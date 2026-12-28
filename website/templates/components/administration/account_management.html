@@ -51,6 +51,7 @@
 
 
 
+
 {% macro account_list_item(account) -%}
 <div class="account-list-item">
   <span class="account-list-item__name">{{ account.name }}</span>
@@ -87,5 +88,11 @@
   {% call account_list_item(account) %}
       {{ role(account) }}
       {{ edit_button(account, edit_url) }}
+  {% endcall %}
+  {%- endmacro %}
+
+{% macro account_list_item_custom_text(account, custom_text) -%}
+  {% call account_list_item(account) %}
+      <span class="detail__text account-list-item__custom-text">{{ custom_text }}</span>
   {% endcall %}
   {%- endmacro %}

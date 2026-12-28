@@ -1,15 +1,11 @@
-{% from "components/administration/account_management.html" import account_list_item_role_manage_role_delete_button, account_list_item_add_button, account_list_item %}
+{% from "components/administration/account_management.html" import account_list_item_add_button%}
 {% from "components/list.html" import load_next_button %}
 
 {% if not users %}
 <p class="empty">No users found.</p>
 {% else %}
 {% for user in users %}
-    {% if user.id != current_user.id %}
-        {{ account_list_item_add_button(user, url_for('view.add_admin', user_id=user.id)) }}
-    {% else %}
-        {{ account_list_item(user) }}
-    {% endif %}
+    {{ account_list_item_add_button(user, url_for('view.add_admin', user_id=user.id)) }}
   {% endfor %}
   {{load_next_button(url_for('view.load_more_users'), "add_admin_list", more_items_available)}}
 {% endif %}

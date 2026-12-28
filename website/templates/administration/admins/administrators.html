@@ -6,12 +6,12 @@
 
 {% block content %}
 {{ back_link("Administration", url_for('view.display_administration')) }}
-{% call page_title("Administrators") %}
 <div style="display:flex;">
+    {{page_title("Administrators")}}
     <a class = 'btn' href="{{ url_for('view.display_add_admin') }}">Add administrators</a>
 </div>
 
-{% endcall %}
+
 {{ search_field("search_for_admins", url_for('view.search_admins'), "Search for administrators", search_query, id="SearchAdminsAdminField") }}
 <div id="SearchAdminsAdminFieldResults">
     {% include "components/administration/admins/admin_list.html" %}</div>

@@ -289,7 +289,7 @@ def display_item_detail(item_id):
 
 @view.route("/administration/admins")
 @login_required
-def display_admin_menu():
+def display_admins():
     """
     Route to display the administration page for editing admin accounts
     """
@@ -345,9 +345,9 @@ def search_admins():
     admins = users.filter(User.is_admin > 0).all()
     return render_template('components/administration/admins/admin_list.html', current_user=current_user, admins=admins, search_query=query)
 
-@view.route("/administration/admins/add_admin/search_users")
+@view.route("/administration/admins/add_admin/search_non_admins")
 @login_required
-def search_users():
+def search_non_admins():
     """
     Route to search for users by email or name.
     """
@@ -497,3 +497,5 @@ def display_users():
     users = get_objects_from_ids(User,current_iteration_ids)
 
     return render_template('administration/users/users.html', current_user=current_user, users=users, search_query='', more_items_available=more_items_available)
+
+
