@@ -45,8 +45,8 @@ def callback():
         name = (userinfo.get('name') or '').strip()
         firstname = userinfo.get('given_name')
         surname = userinfo.get('family_name')
+        picture = userinfo.get('picture')
 
-        user = User.query.filter_by(email=email).first()
 
         if user is None:
             if not email.endswith('@gjk.cz'):
@@ -57,7 +57,7 @@ def callback():
                 name=name or email,
                 firstname=firstname,
                 surname=surname,
-                pfp=userinfo.get('picture')
+                pfp=picture
             )
 
             db.session.add(user)
@@ -66,7 +66,9 @@ def callback():
             user.name = name or user.name
             user.firstname = firstname or user.firstname
             user.surname = surname or user.surname
-            user.pfp = userinfo.get('picture') or user.pfp
+
+            if picture:
+                user.pfp = picture
 
         db.session.commit()
 

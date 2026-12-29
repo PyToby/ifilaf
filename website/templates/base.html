@@ -50,8 +50,13 @@
 
       <details class="nav__user">
         <summary class="avatar" aria-label="Account menu">
-          <img src="{{ url_for('static', filename='pfp.svg') }}"
-            alt="" width="32" height="32">
+          <img
+            src="{{ current_user.pfp or url_for('static', filename='pfp.svg') }}"
+            alt="Profile picture"
+            width="32"
+            height="32"
+            referrerpolicy="no-referrer"
+        >
         </summary>
 
         <div class="menu">
