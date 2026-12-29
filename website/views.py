@@ -420,6 +420,9 @@ def delete_admin(user_id):
 
     user.is_admin = 0
     db.session.commit()
+
+    log_operation(OperationType.DELETED_ADMIN,user.id)
+
     return "", 200
 
 @view.route("/administration/admins/add_admin/")
@@ -473,6 +476,9 @@ def add_admin(user_id):
 
     user.is_admin = 1
     db.session.commit()
+
+    log_operation(OperationType.ADDED_ADMIN,user.id)
+
     return "", 200
 
 @view.route("administration/edit_admin/<int:user_id>/promote", methods=["PATCH"])
@@ -492,6 +498,9 @@ def promote_admin(user_id):
         user.is_admin = 2
 
     db.session.commit()
+
+    log_operation(OperationType.PROMOTED_ADMIN, user.id)
+
     return get_template_attribute('components/administration/account_management.html', 'account_list_item_role_manage_role_delete_button')(user, url_for('view.delete_admin', user_id=user.id), "as an administrator")
 
 @view.route("administration/edit_admin/<int:user_id>/demote", methods=["PATCH"])
@@ -511,6 +520,9 @@ def demote_admin(user_id):
         user.is_admin = 1
 
     db.session.commit()
+
+    log_operation(OperationType.DEMOTED_ADMIN, user.id)
+
     return get_template_attribute('components/administration/account_management.html', 'account_list_item_role_manage_role_delete_button')(user, url_for('view.delete_admin', user_id=user.id), "as an administrator")
 
 @view.route("/administration/users")
@@ -646,6 +658,8 @@ def edit_user(user_id):
     user.email = new_email
 
     db.session.commit()
+
+    log_operation(OperationType.EDITED_USER, user.id)
 
     return redirect(url_for("view.display_users"))
 

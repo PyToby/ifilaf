@@ -61,7 +61,8 @@ class OperationType(enum.Enum):
 
     ADDED_USER = "User was created"
     ADDED_USER_BY_ADMIN = "User was added by admin"
-    DELED_TED_USER = "User was deleted by admin"
+    EDITED_USER = "User was edited by admin"
+    DELETED_USER = "User was deleted by admin"
 
     SIGNED_IN = "User signed in"
     SIGNED_OUT = "User signed out"
@@ -83,7 +84,7 @@ class OperationType(enum.Enum):
 class Operation(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     done_at = db.Column(db.DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
-    action_type =  type = db.Column(db.Enum(OperationType, name="operation_type"), nullable=False )
+    action_type = db.Column(db.Enum(OperationType, name="operation_type"), nullable=False)
     done_by_email = db.Column(db.String(150), default = "")
     done_by_id = db.Column(db.Integer, default = 0)
     done_on_id = db.Column(db.Integer, default = 0)
