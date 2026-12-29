@@ -5,8 +5,13 @@
 
 {% block content %}
 {{ back_link("Administration", url_for('view.display_administration')) }}
-{{ page_title("Users") }}
+<div style="display:flex">
+    {{ page_title("Users") }}
+    <a class = 'btn' href="{{ url_for('view.display_add_user') }}">Add user</a>
+</div>
 
-<div id="SearchUsersUsersFieldResults"
 
+{{search_field("search_for_users", url_for('view.users_search_users'), "Search for users", search_query, id="SearchUsersUsersField") }}
+<div id="SearchUsersUsersFieldResults"> 
+    {% include "components/administration/users/user_list.html"%}</div>
 {% endblock %}

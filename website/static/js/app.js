@@ -143,10 +143,26 @@
     if (!input) return;
 
     var submitTimeout;
+    function requestSearch() {
+      var target = search.getAttribute('hx-target');
+      var values = {};
+      values[input.name] = input.value;
+
+      if (window.htmx && target) {
+        window.htmx.ajax('GET', search.action, {
+          target: target,
+          swap: 'innerHTML',
+          values: values
+        });
+      } else {
+        search.requestSubmit();
+      }
+    }
+
     input.addEventListener('input', function () {
       window.clearTimeout(submitTimeout);
       submitTimeout = window.setTimeout(function () {
-        search.requestSubmit();
+        requestSearch();
       }, 600);
     });
 
@@ -158,7 +174,7 @@
       e.preventDefault();
       window.clearTimeout(submitTimeout);
       input.value = '';
-      search.requestSubmit();
+      requestSearch();
     });
   });
 

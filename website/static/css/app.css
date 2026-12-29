@@ -186,15 +186,18 @@ a{ color:inherit }
 .account-list-item__role-full{ display:none }
 .account-list-item__delete,
 .account-list-item__add,
+.account-list-item__edit,
 .account-list-item__role-action{
   flex:none; display:grid; place-items:center; width:32px; height:32px; padding:0;
   border:0; border-radius:var(--radius); background:transparent; color:var(--text-2); cursor:pointer;
+  text-decoration:none;
 }
 .account-list-item__role-action{ font:inherit }
 .account-list-item__actions{ display:flex; align-items:center; gap:4px; margin-left:auto }
 .account-list-item__add{ margin-left:auto }
 .account-list-item__delete:hover,
 .account-list-item__add:hover,
+.account-list-item__edit:hover,
 .account-list-item__role-action:hover{ background:var(--g100); color:var(--ink) }
 
 /* ------------------------------------------------------------

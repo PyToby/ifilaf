@@ -7,5 +7,5 @@
 {% for user in users %}
     {{ account_list_item_add_button(user, url_for('view.add_admin', user_id=user.id)) }}
   {% endfor %}
-  {{load_next_button(url_for('view.load_more_users'), "add_admin_list", more_items_available)}}
+  {{load_next_button(url_for('view.admins_load_more_users'), "add_admin_list", more_items_available)}}
 {% endif %}

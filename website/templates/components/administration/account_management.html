@@ -7,7 +7,7 @@
   </span>
 {%- endmacro %}
 
-{%macro manage_role(account) -%}
+{%macro manage_admin_role(account) -%}
 {% if account.is_admin == 1 %}
     <button class="account-list-item__role-action" type="button"
             aria-label="Promote {{ account.name }}" title="Promote" hx-target="closest .account-list-item" hx-swap="outerHTML" hx-patch="{{ url_for('view.promote_admin', user_id=account.id) }}">
@@ -22,8 +22,7 @@
 {%- endmacro %}
 
 {% macro edit_button(account, edit_url) -%}
-<a class="account-list-item__edit" hx-swap="delete" hx-patch="{{edit_url}}" hx-target="closest .account-list-item"
-   aria-label="Edit {{ account.name }}">
+<a class="account-list-item__edit" href="{{ edit_url }}" aria-label="Edit {{ account.name }}">
   {{ icon('edit', 16) }}
 </a>
 {%- endmacro %}
@@ -78,16 +77,19 @@
  {% call account_list_item(account) %}
     {{ role(account) }}
     <div class="account-list-item__actions">
-      {{ manage_role(account) }}
+      {{ manage_admin_role(account) }}
       {{ delete_button(account, delete_url) }}
     </div>
  {% endcall %}
 {%- endmacro %}
 
-{% macro account_list_item_role_edit_button(account, add_url) -%}
+{% macro account_list_item_role_edit_button_delete_button(account, edit_url, delete_url) -%}
   {% call account_list_item(account) %}
       {{ role(account) }}
-      {{ edit_button(account, edit_url) }}
+      <div class = "account-list-item__actions">
+        {{ edit_button(account, edit_url) }}
+        {{ delete_button(account, delete_url )}}
+      </div>
   {% endcall %}
   {%- endmacro %}
 

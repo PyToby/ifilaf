@@ -8,7 +8,7 @@ import uuid
 view = Blueprint('view', __name__)
 
 CATEGORIES = ['Electronics', 'Clothing', 'Other']
-ITEMS_PER_ITERATION = 10
+ITEMS_PER_ITERATION = 2
 FILTERS=['All', 'Mine', 'Lost', 'Found', 'Archived']
 
 
@@ -72,8 +72,10 @@ def get_objects_from_ids(object_class,ids,query=None):
 
     if ids is None or len(ids)==0:
         return []
-    
-    return query.filter(object_class.id.in_(ids)).all()
+
+    objects = query.filter(object_class.id.in_(ids)).all()
+    objects_by_id = {obj.id: obj for obj in objects}
+    return [objects_by_id[obj_id] for obj_id in ids if obj_id in objects_by_id]
 
 def get_ids_from_query(object_class,query = None):
 
@@ -409,7 +411,7 @@ def display_add_admin():
 
 @view.route("/administration/admins/load_more_users")
 @login_required
-def load_more_users():
+def admins_load_more_users():
 
     if current_user.is_admin < 2:
         abort(403)
@@ -486,7 +488,7 @@ def display_users():
     if current_user.is_admin < 2:
         abort(403)
 
-    query = User.query.filter(User.is_admin == 0).order_by(User.surname)
+    query = User.query.order_by(User.surname)
 
     user_ids = get_ids_from_query(User,query)
 
@@ -498,4 +500,53 @@ def display_users():
 
     return render_template('administration/users/users.html', current_user=current_user, users=users, search_query='', more_items_available=more_items_available)
 
+@view.route("administration/users/load_more_users")
+@login_required
+def users_load_more_users():
+    if current_user.is_admin < 2:
+        abort(403)
 
+    current_iteration_ids, more_items_available, session["position"] = get_next_items(session.get("list_items"), session.get("position"))
+
+    current_iteration_users = get_objects_from_ids(User, current_iteration_ids)
+
+    return render_template("components/administration/users/user_list.html", users = current_iteration_users, more_items_available = more_items_available)
+
+@view.route("/administration/users/search_users")
+@login_required
+def users_search_users():
+    if current_user.is_admin < 2:
+        abort(403)
+
+    query = request.args.get("search_for_users", "")
+
+    user_ids = find_users_query(query).with_entities(User.id).all()
+    user_ids = [user_id[0] for user_id in user_ids]
+
+    session["list_items"] = user_ids
+
+    current_iteration_ids, more_items_available, session["position"] = get_next_items(user_ids)
+
+    current_iteration_users = get_objects_from_ids(User,current_iteration_ids)
+
+    return render_template("components/administration/users/user_list.html", current_user = current_user, users = current_iteration_users, more_items_available = more_items_available)
+
+@view.route("administration/users/add_user")
+@login_required
+def display_add_user():
+    pass
+
+@view.route("administration/users/edit_user/<int:user_id>", methods = ["GET"])
+@login_required
+def display_edit_user(user_id):
+    return render_template("administration/users/edit_user/edit_user.html", current_user = current_user, submit_url = url_for("view.edit_user", user_id = user_id) )
+
+@view.route("administration/users/edit_user/<int:user_id>", methods = ["POST"])
+@login_required
+def edit_user(user_id):
+    pass
+
+@view.route("administration/users/delete_user/<int:user_id>")
+@login_required
+def delete_user(user_id):
+    pass

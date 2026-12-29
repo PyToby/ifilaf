@@ -4,6 +4,7 @@
 {% if not admins %}
 <p class="empty">No administrators found.</p>
 {% else %}
+
 {% for user in admins %}
     {% if user.id != current_user.id %}
         {{ account_list_item_role_manage_role_delete_button(user, url_for('view.delete_admin', user_id=user.id)) }}

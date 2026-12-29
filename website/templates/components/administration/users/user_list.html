@@ -1,0 +1,12 @@
+{% from "components/administration/account_management.html" import account_list_item_role_edit_button_delete_button %}
+{% from "components/list.html" import load_next_button %}
+
+{% if not users %}
+<p class="empty">No users found.</p>
+{% else %}
+
+{% for user in users %}
+    {{ account_list_item_role_edit_button_delete_button(user, url_for("view.display_edit_user", user_id = user.id), url_for("view.delete_user", user_id=user.id)) }}
+  {% endfor %}
+  {{load_next_button(url_for('view.users_load_more_users'), "users_list", more_items_available)}}
+{% endif %}

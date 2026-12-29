@@ -1,0 +1,32 @@
+{% set val = values or {} %}
+{% set err = errors or {} %}
+
+<form class="form" method="post" action="{{submit_url}}" novalidate>
+  <div class="field{% if err.get('name') %} is-error{% endif %}" id="f-name">
+    <label class="label" for="in-name">Name</label>
+    <input class="input" id="in-name" name="name" type="text" maxlength="150"
+           value="{{ val.name if val.name is defined and val.name is not none else (user.name if user else '') }}"
+           aria-describedby="e-name" required>
+    <p class="err" id="e-name" aria-live="polite" {{ 'hidden' if not err.get('name') }}>{{ err.get('name', '') }}</p>
+  </div>
+
+  <div class="field{% if err.get('surname') %} is-error{% endif %}" id="f-surname">
+    <label class="label" for="in-surname">Surname</label>
+    <input class="input" id="in-surname" name="surname" type="text" maxlength="150"
+           value="{{ val.surname if val.surname is defined and val.surname is not none else (user.surname if user and user.surname else '') }}"
+           aria-describedby="e-surname" required>
+    <p class="err" id="e-surname" aria-live="polite" {{ 'hidden' if not err.get('surname') }}>{{ err.get('surname', '') }}</p>
+  </div>
+
+  <div class="field{% if err.get('email') %} is-error{% endif %}" id="f-email">
+    <label class="label" for="in-email">Gmail</label>
+    <input class="input" id="in-email" name="email" type="email" maxlength="150"
+           value="{{ val.email if val.email is defined and val.email is not none else (user.email if user else '') }}"
+           aria-describedby="e-email" required>
+    <p class="err" id="e-email" aria-live="polite" {{ 'hidden' if not err.get('email') }}>{{ err.get('email', '') }}</p>
+  </div>
+
+  <div class="form__actions">
+    <button class="btn btn--primary btn--lg" type="submit">Save</button>
+  </div>
+</form>
