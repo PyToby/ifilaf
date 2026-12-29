@@ -7,7 +7,7 @@
 
 {% for user in admins %}
     {% if user.id != current_user.id %}
-        {{ account_list_item_role_manage_role_delete_button(user, url_for('view.delete_admin', user_id=user.id)) }}
+        {{ account_list_item_role_manage_role_delete_button(user, url_for('view.delete_admin', user_id=user.id),"as an administrator") }}
     {% else %}
         <div class="you__account-list-item-role-title--mobile">{{ account_list_item_custom_text(user, "You") }}</div>
         <div class="you__account-list-item-role-title--desktop">{{ account_list_item_custom_text(user, "This account") }}</div>

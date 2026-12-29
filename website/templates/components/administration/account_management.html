@@ -34,10 +34,10 @@
 </a>
 {%- endmacro %}
 
-{% macro delete_button(account, delete_url) -%}
+{% macro delete_button(account, delete_url,role_delete_label="") -%}
 <a class="account-list-item__delete" hx-swap = "delete" hx-delete="{{ delete_url }}" hx-target= "closest .account-list-item"
    aria-label="Delete {{ account.name }}"
-   data-confirm="Remove {{ account.name }} as an administrator?">
+   data-confirm="Remove {{ account.name }} {{role_delete_label}}?">
   {{ icon('x', 16) }}
 </a>
 {%- endmacro %}
@@ -73,22 +73,22 @@
 {%- endmacro %}
 
 
-{% macro account_list_item_role_manage_role_delete_button(account, delete_url) -%}
+{% macro account_list_item_role_manage_role_delete_button(account, delete_url, role_delete_label) -%}
  {% call account_list_item(account) %}
     {{ role(account) }}
     <div class="account-list-item__actions">
       {{ manage_admin_role(account) }}
-      {{ delete_button(account, delete_url) }}
+      {{ delete_button(account, delete_url, role_delete_label) }}
     </div>
  {% endcall %}
 {%- endmacro %}
 
-{% macro account_list_item_role_edit_button_delete_button(account, edit_url, delete_url) -%}
+{% macro account_list_item_role_edit_button_delete_button(account, edit_url, delete_url, role_delete_label) -%}
   {% call account_list_item(account) %}
       {{ role(account) }}
       <div class = "account-list-item__actions">
         {{ edit_button(account, edit_url) }}
-        {{ delete_button(account, delete_url )}}
+        {{ delete_button(account, delete_url, role_delete_label )}}
       </div>
   {% endcall %}
   {%- endmacro %}

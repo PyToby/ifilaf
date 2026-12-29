@@ -9,7 +9,7 @@ from sqlalchemy import exists
 view = Blueprint('view', __name__)
 
 CATEGORIES = ['Electronics', 'Clothing', 'Other']
-ITEMS_PER_ITERATION = 2
+ITEMS_PER_ITERATION = 10
 FILTERS=['All', 'Mine', 'Lost', 'Found', 'Archived']
 
 
@@ -466,7 +466,7 @@ def promote_admin(user_id):
         user.is_admin = 2
 
     db.session.commit()
-    return get_template_attribute('components/administration/account_management.html', 'account_list_item_role_manage_role_delete_button')(user, url_for('view.delete_admin', user_id=user.id))
+    return get_template_attribute('components/administration/account_management.html', 'account_list_item_role_manage_role_delete_button')(user, url_for('view.delete_admin', user_id=user.id), "as an administrator")
 
 @view.route("administration/edit_admin/<int:user_id>/demote", methods=["PATCH"])
 @login_required
@@ -485,7 +485,7 @@ def demote_admin(user_id):
         user.is_admin = 1
 
     db.session.commit()
-    return get_template_attribute('components/administration/account_management.html', 'account_list_item_role_manage_role_delete_button')(user, url_for('view.delete_admin', user_id=user.id))
+    return get_template_attribute('components/administration/account_management.html', 'account_list_item_role_manage_role_delete_button')(user, url_for('view.delete_admin', user_id=user.id), "as an administrator")
 
 @view.route("/administration/users")
 @login_required
@@ -542,29 +542,70 @@ def users_search_users():
 @view.route("administration/users/add_user")
 @login_required
 def display_add_user():
-    pass
+
+    if current_user.is_admin < 2:
+            abort(403)
+
+    return render_template("administration/users/add_user/add_user.html", current_user = current_user, submit_url = url_for("view.add_user"), user = User())
+
+@view.route("administration/users/add_user", methods = ["POST"])
+@login_required
+def add_user():
+
+    if current_user.is_admin < 2:
+            abort(403)
+
+    
+    email = request.form.get('email')
+
+    if email_exists(email):
+        abort(400)
+
+    firstname = request.form.get('firstname')
+    surname = request.form.get('surname')
+    
+    user = User()
+
+    user.firstname = firstname
+    user.surname = surname
+    user.name = user.firstname + " " + user.surname
+    user.email = email
+
+    db.session.add(user)
+    db.session.commit()
+
+    return redirect(url_for("view.display_users"))
+    
 
 @view.route("administration/users/edit_user/<int:user_id>", methods = ["GET"])
 @login_required
 def display_edit_user(user_id):
+
+    if current_user.is_admin < 2:
+            abort(403)
+
     user = User.query.filter(User.id==int(user_id)).one_or_404()
     return render_template("administration/users/edit_user/edit_user.html", current_user = current_user, submit_url = url_for("view.edit_user", user_id = user_id), user = user )
 
 @view.route("administration/users/edit_user/<int:user_id>", methods = ["POST"])
 @login_required
 def edit_user(user_id):
+
+    if current_user.is_admin < 2:
+            abort(403)
+
     new_firstname = request.form.get('firstname')
     new_surname = request.form.get('surname')
     new_email = request.form.get('email')
 
     if email_exists(new_email, user_id):
-        #error
-        pass
+        abort(400)
 
     user = User.query.filter(User.id==user_id).one_or_404()
     user.name = new_firstname + " " + new_surname
     user.firstname = new_firstname
     user.surname = new_surname
+    user.email = new_email
 
     db.session.commit()
 
@@ -572,7 +613,16 @@ def edit_user(user_id):
 
 
 
-@view.route("administration/users/delete_user/<int:user_id>")
+@view.route("administration/users/delete_user/<int:user_id>", methods = ["DELETE"])
 @login_required
 def delete_user(user_id):
-    pass
+
+    if current_user.is_admin < 2:
+            abort(403)
+
+    user = User.query.filter_by(id=user_id).one_or_404()
+
+    db.session.delete(user)
+    db.session.commit()
+
+    return "", 200
