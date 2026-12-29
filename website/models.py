@@ -3,7 +3,7 @@ from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
 #from sqlalchemy_imageattach.entity import Image, image_attachment
 from datetime import datetime, timezone
-
+import enum
 from .extensions import db
 
 class User(UserMixin, db.Model):
@@ -56,3 +56,34 @@ class Image(db.Model):
     pos = db.Column(db.Integer, nullable=False)
     image_path = db.Column(db.String(300), nullable=False)
     item_id = db.Column(db.Integer, db.ForeignKey('items.id'), nullable=False)
+
+class OperationType(enum.Enum):
+
+    ADDED_USER = "User was created"
+    ADDED_USER_BY_ADMIN = "User was added by admin"
+    DELED_TED_USER = "User was deleted by admin"
+
+    SIGNED_IN = "User signed in"
+    SIGNED_OUT = "User signed out"
+
+    ADDED_ITEM = "Item was added"
+    EDITED_ITEM = "Item was editted by its owner"
+    EDITED_ITEM_BY_MODERATOR = "Item was editited by moderator"
+    CHANGED_ITEM_STATE = "Item state was changed by its owner"
+    CHANGED_ITEM_STATE_BY_MODERATOR = "Item category was changed by moderator"
+    DELETED_ITEM = "Item was deleted by its owner"
+    DELETED_ITEM_BY_MODERATOR = "Item was deleted by moderator"
+
+    ADDED_ADMIN = "User was added to the admin list"
+    PROMOTED_ADMIN = "Admin was promoted"
+    DEMOTED_ADMIN = "Admin was demoted"
+    DELETED_ADMIN = "User was deleted from the admin list"
+
+
+class Operation(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    done_at = db.Column(db.DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+    action_type =  type = db.Column(db.Enum(OperationType, name="operation_type"), nullable=False )
+    done_by_email = db.Column(db.String(150), default = "")
+    done_by_id = db.Column(db.Integer, default = 0)
+    done_on_id = db.Column(db.Integer, default = 0)

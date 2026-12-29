@@ -1,7 +1,7 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from flask import Blueprint, render_template, request, redirect, url_for, abort, session, get_template_attribute, flash
 from flask_login import current_user, login_required
-from .models import Items, Image, User
+from .models import Items, Image, User, Operation, OperationType
 from .extensions import db, storage
 import uuid
 from sqlalchemy import exists
@@ -102,6 +102,22 @@ def verify_email_form(email):
         return True
     flash("Invalid e-mail form. Enter an existing email")
     return False
+
+def log_operation(action_type:OperationType, done_on_id:int = 0):
+    operation = Operation()
+
+    operation.action_type = action_type
+
+    if current_user.is_authenticated:
+        operation.done_by_email = current_user.email
+        operation.done_by_id = current_user.id
+
+    operation.done_on_id = done_on_id
+
+    db.session.add(operation)
+    db.session.commit()
+
+    return True
 
 @view.route('/')
 def home():
@@ -588,6 +604,8 @@ def add_user():
 
     db.session.add(user)
     db.session.commit()
+
+    log_operation(OperationType.ADDED_USER_BY_ADMIN, user.id)
 
     return redirect(url_for("view.display_users"))
     
