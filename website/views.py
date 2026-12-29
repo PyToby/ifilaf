@@ -1,5 +1,5 @@
 from datetime import datetime
-from flask import Blueprint, render_template, request, redirect, url_for, abort, session, get_template_attribute
+from flask import Blueprint, render_template, request, redirect, url_for, abort, session, get_template_attribute, flash
 from flask_login import current_user, login_required
 from .models import Items, Image, User
 from .extensions import db, storage
@@ -85,13 +85,23 @@ def get_ids_from_query(object_class,query = None):
 
     return [ids[0] for ids in query.with_entities(object_class.id).all()]
 
-def email_exists(email, user_id = None):
+def email_exists_in_db(email, user_id = None):
 
     if user_id == None:
-        return db.session.query(exists().where(User.email==email)).scalar()
-    
-    return db.session.query(exists().where(User.email==email, User.id!=user_id)).scalar()
+        found_collision = db.session.query(exists().where(User.email==email)).scalar()
+    else:
+        found_collision = db.session.query(exists().where(User.email==email, User.id!=user_id)).scalar()
 
+    if found_collision:
+        flash("E-mail is already used. Enter a unique e-mail")
+
+    return found_collision
+
+def verify_email_form(email):
+    if ( "@" in email and "." in email):
+        return True
+    flash("Invalid e-mail form. Enter an existing email")
+    return False
 
 @view.route('/')
 def home():
@@ -558,8 +568,8 @@ def add_user():
     
     email = request.form.get('email')
 
-    if email_exists(email):
-        abort(400)
+    if (not verify_email_form(email)) or email_exists_in_db(email):
+            return redirect(url_for("view.display_add_user"))
 
     firstname = request.form.get('firstname')
     surname = request.form.get('surname')
@@ -598,9 +608,9 @@ def edit_user(user_id):
     new_surname = request.form.get('surname')
     new_email = request.form.get('email')
 
-    if email_exists(new_email, user_id):
-        abort(400)
-
+    if (not verify_email_form(new_email)) or email_exists_in_db(new_email, user_id):
+        return redirect(url_for("view.display_edit_user", user_id=user_id))
+    
     user = User.query.filter(User.id==user_id).one_or_404()
     user.name = new_firstname + " " + new_surname
     user.firstname = new_firstname
