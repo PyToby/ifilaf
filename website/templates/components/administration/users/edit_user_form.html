@@ -2,14 +2,14 @@
   <div class="field" id="f-name">
     <label class="label" for="in-name">Name</label>
     <input class="input" id="in-name" name="firstname" type="text" maxlength="150"
-          aria-describedby="e-name" required value="{{request.form.get('firstname') or user.firstname or '' }}">
+          aria-describedby="e-name" required value="{{request.form.get('firstname', user.firstname or '')}}">
     <p class="err" id="e-name" aria-live="polite" hidden></p>
   </div>
 
   <div class="field" id="f-surname">
     <label class="label" for="in-surname">Surname</label>
     <input class="input" id="in-surname" name="surname" type="text" maxlength="150"
-          aria-describedby="e-surname" required value="{{request.form.get('surname') or user.surname or ''}}">
+          aria-describedby="e-surname" required value="{{request.form.get('surname', user.surname or '')}}">
     <p class="err" id="e-surname" aria-live="polite" hidden></p>
   </div>
   <br>
@@ -17,7 +17,7 @@
   <div class="field" id="f-email">
     <label class="label" for="in-email">Gmail</label>
     <input class="input" id="in-email" name="email" type="email" maxlength="150"
-          aria-describedby="e-email" value="{{request.form.get('email') or user.email or ''}}" required>
+          aria-describedby="e-email" value="{{request.form.get('email', user.email or '')}}" required>
     <p class="err" id="e-email" aria-live="polite" hidden></p>
   </div>
 

@@ -569,7 +569,12 @@ def add_user():
     email = request.form.get('email')
 
     if (not verify_email_form(email)) or email_exists_in_db(email):
-            return redirect(url_for("view.display_add_user"))
+            return render_template(
+                "administration/users/add_user/add_user.html",
+                current_user=current_user,
+                submit_url=url_for("view.add_user"),
+                user=User(),
+            )
 
     firstname = request.form.get('firstname')
     surname = request.form.get('surname')
@@ -604,14 +609,19 @@ def edit_user(user_id):
     if current_user.is_admin < 2:
             abort(403)
 
+    user = User.query.filter(User.id==user_id).one_or_404()
     new_firstname = request.form.get('firstname')
     new_surname = request.form.get('surname')
     new_email = request.form.get('email')
 
     if (not verify_email_form(new_email)) or email_exists_in_db(new_email, user_id):
-        return redirect(url_for("view.display_edit_user", user_id=user_id))
+        return render_template(
+            "administration/users/edit_user/edit_user.html",
+            current_user=current_user,
+            submit_url=url_for("view.edit_user", user_id=user_id),
+            user=user,
+        )
     
-    user = User.query.filter(User.id==user_id).one_or_404()
     user.name = new_firstname + " " + new_surname
     user.firstname = new_firstname
     user.surname = new_surname
