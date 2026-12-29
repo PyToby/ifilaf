@@ -4,6 +4,7 @@ from flask_login import current_user, login_required
 from .models import Items, Image, User
 from .extensions import db, storage
 import uuid
+from sqlalchemy import exists
 
 view = Blueprint('view', __name__)
 
@@ -83,7 +84,14 @@ def get_ids_from_query(object_class,query = None):
         query = object_class.query
 
     return [ids[0] for ids in query.with_entities(object_class.id).all()]
+
+def email_exists(email, user_id = None):
+
+    if user_id == None:
+        return db.session.query(exists().where(User.email==email)).scalar()
     
+    return db.session.query(exists().where(User.email==email, User.id!=user_id)).scalar()
+
 
 @view.route('/')
 def home():
@@ -539,12 +547,30 @@ def display_add_user():
 @view.route("administration/users/edit_user/<int:user_id>", methods = ["GET"])
 @login_required
 def display_edit_user(user_id):
-    return render_template("administration/users/edit_user/edit_user.html", current_user = current_user, submit_url = url_for("view.edit_user", user_id = user_id) )
+    user = User.query.filter(User.id==int(user_id)).one_or_404()
+    return render_template("administration/users/edit_user/edit_user.html", current_user = current_user, submit_url = url_for("view.edit_user", user_id = user_id), user = user )
 
 @view.route("administration/users/edit_user/<int:user_id>", methods = ["POST"])
 @login_required
 def edit_user(user_id):
-    pass
+    new_firstname = request.form.get('firstname')
+    new_surname = request.form.get('surname')
+    new_email = request.form.get('email')
+
+    if email_exists(new_email, user_id):
+        #error
+        pass
+
+    user = User.query.filter(User.id==user_id).one_or_404()
+    user.name = new_firstname + " " + new_surname
+    user.firstname = new_firstname
+    user.surname = new_surname
+
+    db.session.commit()
+
+    return redirect(url_for("view.display_users"))
+
+
 
 @view.route("administration/users/delete_user/<int:user_id>")
 @login_required
