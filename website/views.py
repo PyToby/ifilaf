@@ -687,4 +687,36 @@ def display_history():
     if current_user.is_admin < 2:
                 abort(403)
 
-    return render_template("administration/history/history.html", current_user=current_user)
+
+    query = Operation.query
+    
+    operation_ids = get_ids_from_query(Operation,query)
+
+    session["list_items"] = operation_ids
+
+    current_iteration_ids, more_items_available, session["position"] = get_next_items(operation_ids)
+
+    operations = get_objects_from_ids(Operation,current_iteration_ids)
+
+    return render_template("administration/history/history.html", current_user=current_user, operations = operations,more_items_available = more_items_available)
+
+@view.route("administration/history/search_operations")
+@login_required
+def search_operations():
+
+    if current_user.is_admin < 2:
+                    abort(403)
+
+@view.route("administration/history/load_more_operations")
+@login_required
+def load_more_operations():
+
+    if current_user.is_admin < 2:
+                    abort(403)
+
+@view.route("administration/history/display_operation")
+@login_required
+def display_operation():
+
+    if current_user.is_admin < 2:
+                    abort(403)

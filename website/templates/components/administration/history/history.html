@@ -1,2 +1,18 @@
-{% macro operation_preview(operation) %}
-{% endmacro%}
+{% macro operation_preview(operation) -%}
+<article class="history-operation">
+  <span class="history-operation__id">#{{ operation.id }}</span>
+  <time class="history-operation__time" datetime="{{ operation.done_at.isoformat() }}">
+    {{ operation.done_at.strftime('%Y-%m-%d %H:%M') }}
+  </time>
+  <span class="history-operation__action" title="{{ operation.action_type.value }}">
+    {{ operation.action_type.value }}
+  </span>
+  <span class="history-operation__by" title="{{ operation.done_by_email or '—' }}">
+    {{ operation.done_by_email or '—' }}
+  </span>
+  <span class="history-operation__on">
+    {{ '#' ~ operation.done_on_id if operation.done_on_id else '—' }}
+  </span>
+  <button class="btn btn--ghost history-operation__info" type="button">Info</button>
+</article>
+{%- endmacro %}

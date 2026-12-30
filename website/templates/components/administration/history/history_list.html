@@ -1,0 +1,12 @@
+{% from "components/administration/history/history.html" import operation_preview %}
+{% from "components/list.html" import load_next_button %}
+
+{% if not operations %}
+<p class="empty">No operations found.</p>
+{% else %}
+
+{% for operation in operations %}
+    {{operation_preview(operation)}}
+  {% endfor %}
+  {{load_next_button(url_for('view.load_more_operations'), "display_operations_list", more_items_available)}}
+{% endif %}

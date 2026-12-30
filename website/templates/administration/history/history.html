@@ -6,5 +6,5 @@
 {% block content %}
 {{ back_link("Administration", url_for('view.display_administration')) }}
 {{ page_title("History") }}
-
+{% include "components/administration/history/history_list.html" %}
 {% endblock %}
