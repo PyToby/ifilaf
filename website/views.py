@@ -678,3 +678,13 @@ def delete_user(user_id):
     db.session.commit()
 
     return "", 200
+
+
+@view.route("administration/history")
+@login_required
+def display_history():
+     
+    if current_user.is_admin < 2:
+                abort(403)
+
+    return render_template("administration/history/history.html", current_user=current_user)

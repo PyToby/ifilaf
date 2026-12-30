@@ -10,7 +10,7 @@
     {{page_title("Administrators")}}
     <a class = 'btn' href="{{ url_for('view.display_add_admin') }}">Add administrators</a>
 </div>
-
+<p style="margin-bottom: 1rem; font-size: small;">Administrators can access administration, moderators only manage items</p>
 
 {{ search_field("search_for_admins", url_for('view.search_admins'), "Search for administrators", search_query, id="SearchAdminsAdminField") }}
 <div id="SearchAdminsAdminFieldResults">

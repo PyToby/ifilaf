@@ -1,0 +1,10 @@
+{% extends "base.html"%}
+{% from "components/list.html" import search_field %}
+{% from "components/icons.html" import icon %}
+{% from "components/universal.html" import page_title, back_link %}
+
+{% block content %}
+{{ back_link("Administration", url_for('view.display_administration')) }}
+{{ page_title("History") }}
+
+{% endblock %}
