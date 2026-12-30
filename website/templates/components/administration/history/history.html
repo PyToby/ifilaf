@@ -1,7 +1,7 @@
 {% from "components/icons.html" import icon %}
 
 {% macro operation_preview(operation) -%}
-{% set done_on = operation.get_done_on_object() %}
+{% set done_on = operation.get_done_on_name() %}
 <article class="history-operation">
   <span class="history-operation__id">#{{ operation.id }}</span>
   <time class="history-operation__time" datetime="{{ operation.done_at.isoformat() }}">
@@ -14,7 +14,7 @@
     {{ operation.done_by_email or '—' }}
   </span>
   <span class="history-operation__on">
-    {{ done_on.name if done_on else '—' }}
+    {{ done_on if done_on else '—' }}
   </span>
   <button class="history-operation__info" type="button" aria-label="Operation info">
     {{ icon('info', 16) }}

@@ -99,6 +99,7 @@ class Operation(db.Model):
     done_by_email = db.Column(db.String(150), default = "")
     done_by_id = db.Column(db.Integer, default = 0)
     done_on_id = db.Column(db.Integer, default = 0)
+    done_on_name = db.Column(db.String(150), default = "")
 
     def get_done_on_object(self):
     
@@ -110,3 +111,11 @@ class Operation(db.Model):
 
         if self.action_type.object_type == ObjectType.ITEM_TYPE:
             return Items.query.filter(Items.id==int(self.done_on_id)).one_or_none()
+
+    def get_done_on_name(self):
+
+        object = self.get_done_on_object()
+        if object:
+            return object.name
+
+        return self.done_on_name

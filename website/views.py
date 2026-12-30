@@ -9,7 +9,7 @@ from sqlalchemy import exists
 view = Blueprint('view', __name__)
 
 CATEGORIES = ['Electronics', 'Clothing', 'Other']
-ITEMS_PER_ITERATION = 3
+ITEMS_PER_ITERATION = 10
 FILTERS=['All', 'Mine', 'Lost', 'Found', 'Archived']
 
 
@@ -103,7 +103,7 @@ def verify_email_form(email):
     flash("Invalid e-mail form. Enter an existing email")
     return False
 
-def log_operation(action_type:OperationType, done_on_id:int = 0):
+def log_operation(action_type:OperationType, done_on_object:User|Items=None):
     operation = Operation()
 
     operation.action_type = action_type
@@ -112,7 +112,9 @@ def log_operation(action_type:OperationType, done_on_id:int = 0):
         operation.done_by_email = current_user.email
         operation.done_by_id = current_user.id
 
-    operation.done_on_id = done_on_id
+    if done_on_object:
+        operation.done_on_id = done_on_object.id
+        operation.done_on_name = done_on_object.name
 
     db.session.add(operation)
     db.session.commit()
@@ -421,7 +423,7 @@ def delete_admin(user_id):
     user.is_admin = 0
     db.session.commit()
 
-    log_operation(OperationType.DELETED_ADMIN,user.id)
+    log_operation(OperationType.DELETED_ADMIN,user)
 
     return "", 200
 
@@ -477,7 +479,7 @@ def add_admin(user_id):
     user.is_admin = 1
     db.session.commit()
 
-    log_operation(OperationType.ADDED_ADMIN,user.id)
+    log_operation(OperationType.ADDED_ADMIN,user)
 
     return "", 200
 
@@ -499,7 +501,7 @@ def promote_admin(user_id):
 
     db.session.commit()
 
-    log_operation(OperationType.PROMOTED_ADMIN, user.id)
+    log_operation(OperationType.PROMOTED_ADMIN, user)
 
     return get_template_attribute('components/administration/account_management.html', 'account_list_item_role_manage_role_delete_button')(user, url_for('view.delete_admin', user_id=user.id), "as an administrator")
 
@@ -521,7 +523,7 @@ def demote_admin(user_id):
 
     db.session.commit()
 
-    log_operation(OperationType.DEMOTED_ADMIN, user.id)
+    log_operation(OperationType.DEMOTED_ADMIN, user)
 
     return get_template_attribute('components/administration/account_management.html', 'account_list_item_role_manage_role_delete_button')(user, url_for('view.delete_admin', user_id=user.id), "as an administrator")
 
@@ -617,7 +619,7 @@ def add_user():
     db.session.add(user)
     db.session.commit()
 
-    log_operation(OperationType.ADDED_USER_BY_ADMIN, user.id)
+    log_operation(OperationType.ADDED_USER_BY_ADMIN, user)
 
     return redirect(url_for("view.display_users"))
     
@@ -659,7 +661,7 @@ def edit_user(user_id):
 
     db.session.commit()
 
-    log_operation(OperationType.EDITED_USER, user.id)
+    log_operation(OperationType.EDITED_USER, user)
 
     return redirect(url_for("view.display_users"))
 
@@ -677,6 +679,8 @@ def delete_user(user_id):
     db.session.delete(user)
     db.session.commit()
 
+    log_operation(OperationType.DELETED_USER, user)
+
     return "", 200
 
 
@@ -687,7 +691,7 @@ def display_history():
     if current_user.is_admin < 2:
                 abort(403)
 
-    query = Operation.query
+    query = Operation.query.order_by(Operation.id.desc())
     
     operation_ids = get_ids_from_query(Operation,query)
 
