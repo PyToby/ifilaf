@@ -4,7 +4,7 @@ from flask_login import current_user, login_required
 from .models import Items, Image, User, Operation, OperationType, ObjectType
 from .extensions import db, storage
 import uuid
-from sqlalchemy import exists
+from sqlalchemy import String, cast, exists, or_
 
 view = Blueprint('view', __name__)
 
@@ -689,7 +689,7 @@ def delete_user(user_id):
 def display_history():
      
     if current_user.is_admin < 2:
-                abort(403)
+        abort(403)
 
     query = Operation.query.order_by(Operation.id.desc())
     
@@ -701,21 +701,54 @@ def display_history():
 
     operations = get_objects_from_ids(Operation,current_iteration_ids)
 
-    return render_template("administration/history/history.html", current_user=current_user, operations = operations,more_items_available = more_items_available)
+    return render_template("administration/history/history.html", current_user=current_user, operations = operations,more_items_available = more_items_available, search_query = "")
 
 @view.route("administration/history/search_operations")
 @login_required
 def search_operations():
 
     if current_user.is_admin < 2:
-                    abort(403)
+        abort(403)
+
+    search_query = request.args.get("search_for_operations", "").strip()
+    query = Operation.query.outerjoin(User, Operation.done_by_id == User.id).order_by(Operation.id.desc())
+
+    if search_query:
+        search_pattern = f"%{search_query}%"
+        matching_action_types = [
+            action_type
+            for action_type in OperationType
+            if search_query.casefold() in action_type.value.casefold()
+        ]
+        search_conditions = [
+            Operation.done_by_email.ilike(search_pattern),
+            Operation.done_on_name.ilike(search_pattern),
+            User.name.ilike(search_pattern),
+            User.email.ilike(search_pattern),
+            User.firstname.ilike(search_pattern),
+            User.surname.ilike(search_pattern),
+            cast(Operation.done_at, String).ilike(search_pattern),
+            cast(Operation.id, String).ilike(search_pattern),
+            cast(Operation.done_by_id, String).ilike(search_pattern),
+            cast(Operation.done_on_id, String).ilike(search_pattern),
+        ]
+        if matching_action_types:
+            search_conditions.append(Operation.action_type.in_(matching_action_types))
+        query = query.filter(or_(*search_conditions))
+
+    operation_ids = get_ids_from_query(Operation,query)
+    session["list_items"] = operation_ids
+    current_iteration_ids, more_items_available, session["position"] = get_next_items(operation_ids)
+    operations = get_objects_from_ids(Operation,current_iteration_ids)
+
+    return render_template("components/administration/history/history_list.html", operations = operations, more_items_available = more_items_available)
 
 @view.route("administration/history/load_more_operations")
 @login_required
 def load_more_operations():
 
     if current_user.is_admin < 2:
-                    abort(403)
+        abort(403)
 
     current_iteration_ids, more_items_available, session["position"] = get_next_items(session.get("list_items"), session.get("position"))
     
@@ -728,7 +761,7 @@ def load_more_operations():
 def display_operation_detail(operation_id):
 
     if current_user.is_admin < 2:
-                    abort(403)
+        abort(403)
 
     operation = Operation.query.filter(Operation.id==int(operation_id)).one_or_none()
 

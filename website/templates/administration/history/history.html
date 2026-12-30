@@ -6,6 +6,7 @@
 {% block content %}
 {{ back_link("Administration", url_for('view.display_administration')) }}
 {{ page_title("History") }}
+{{ search_field("search_for_operations", url_for("view.search_operations"), "Search for operations", search_query, id = "SearchOperationsHistoryField") }}
 <div class="history-operation history-operation--header">
   <span class="history-operation__id">ID</span>
   <span class="history-operation__time">Time</span>
@@ -14,5 +15,7 @@
   <span class="history-operation__on">Done on</span>
   <span class="history-operation__info-heading"></span>
 </div>
-{% include "components/administration/history/history_list.html" %}
+<div id="SearchOperationsHistoryFieldResults">
+  {% include "components/administration/history/history_list.html" %}
+</div>
 {% endblock %}
