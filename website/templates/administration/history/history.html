@@ -6,5 +6,13 @@
 {% block content %}
 {{ back_link("Administration", url_for('view.display_administration')) }}
 {{ page_title("History") }}
+<div class="history-operation history-operation--header">
+  <span class="history-operation__id">ID</span>
+  <span class="history-operation__time">Time</span>
+  <span class="history-operation__action">Action</span>
+  <span class="history-operation__by">Done by</span>
+  <span class="history-operation__on">Done on</span>
+  <span class="history-operation__info-heading"></span>
+</div>
 {% include "components/administration/history/history_list.html" %}
 {% endblock %}

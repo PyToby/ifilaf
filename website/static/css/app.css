@@ -213,7 +213,8 @@ a{ color:inherit }
 .account-list-item__delete,
 .account-list-item__add,
 .account-list-item__edit,
-.account-list-item__role-action{
+.account-list-item__role-action,
+.history-operation__info{
   flex:none; display:grid; place-items:center; width:32px; height:32px; padding:0;
   border:0; border-radius:var(--radius); background:transparent; color:var(--text-2); cursor:pointer;
   text-decoration:none;
@@ -224,11 +225,17 @@ a{ color:inherit }
 .account-list-item__delete:hover,
 .account-list-item__add:hover,
 .account-list-item__edit:hover,
-.account-list-item__role-action:hover{ background:var(--g100); color:var(--ink) }
+.account-list-item__role-action:hover,
+.history-operation__info:hover{ background:var(--g100); color:var(--ink) }
 
 .history-operation{
   display:flex; align-items:center; gap:10px; min-height:46px;
   border-bottom:1px solid var(--g200);
+}
+.history-operation--header{
+  min-height:32px; border-bottom:1px solid var(--g300);
+  color:var(--text-2); font-size:11px; font-weight:600; letter-spacing:.04em;
+  text-transform:uppercase;
 }
 .history-operation__id,
 .history-operation__by,
@@ -237,7 +244,8 @@ a{ color:inherit }
 .history-operation__action{
   flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
 }
-.history-operation__info{ flex:none; margin-left:auto }
+.history-operation__info{ flex:none; margin-left:auto; font:inherit }
+.history-operation__info-heading{ flex:none; width:32px; margin-left:auto }
 
 /* ------------------------------------------------------------
    4. PAGE + FORM
@@ -600,7 +608,8 @@ main.is-enter{ animation:rise 240ms var(--ease-out) backwards }
   }
   .history-operation__id,
   .history-operation__by{ display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
-  .history-operation__info{ justify-self:end; margin-left:0 }
+  .history-operation__info,
+  .history-operation__info-heading{ justify-self:end; margin-left:0 }
   .account-list-item{
     display:grid;
     grid-template-columns:12rem 14rem auto minmax(0, 1fr) auto;

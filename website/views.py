@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from flask import Blueprint, render_template, request, redirect, url_for, abort, session, get_template_attribute, flash
 from flask_login import current_user, login_required
-from .models import Items, Image, User, Operation, OperationType
+from .models import Items, Image, User, Operation, OperationType, ObjectType
 from .extensions import db, storage
 import uuid
 from sqlalchemy import exists
@@ -9,7 +9,7 @@ from sqlalchemy import exists
 view = Blueprint('view', __name__)
 
 CATEGORIES = ['Electronics', 'Clothing', 'Other']
-ITEMS_PER_ITERATION = 10
+ITEMS_PER_ITERATION = 3
 FILTERS=['All', 'Mine', 'Lost', 'Found', 'Archived']
 
 
@@ -687,7 +687,6 @@ def display_history():
     if current_user.is_admin < 2:
                 abort(403)
 
-
     query = Operation.query
     
     operation_ids = get_ids_from_query(Operation,query)
@@ -714,9 +713,19 @@ def load_more_operations():
     if current_user.is_admin < 2:
                     abort(403)
 
-@view.route("administration/history/display_operation")
+    current_iteration_ids, more_items_available, session["position"] = get_next_items(session.get("list_items"), session.get("position"))
+    
+    current_iteration_operations = get_objects_from_ids(Operation, current_iteration_ids)
+    
+    return render_template("components/administration/history/history_list.html", operations = current_iteration_operations, more_items_available = more_items_available)
+
+@view.route("administration/history/operation/<int:operation_id>")
 @login_required
-def display_operation():
+def display_operation_detail(operation_id):
 
     if current_user.is_admin < 2:
                     abort(403)
+
+    operation = Operation.query.filter(Operation.id==int(operation_id)).one_or_none()
+
+    return render_template("administration/history/operation/operation.html", current_user = current_user, operation = operation)

@@ -57,28 +57,39 @@ class Image(db.Model):
     image_path = db.Column(db.String(300), nullable=False)
     item_id = db.Column(db.Integer, db.ForeignKey('items.id'), nullable=False)
 
+class ObjectType(enum.Enum):
+
+    NONE_TYPE = 0
+    USER_TYPE = 1
+    ITEM_TYPE = 2
+    
+
 class OperationType(enum.Enum):
 
-    ADDED_USER = "User was created"
-    ADDED_USER_BY_ADMIN = "User was added by admin"
-    EDITED_USER = "User was edited by admin"
-    DELETED_USER = "User was deleted by admin"
+    def __init__(self, label, object_type):
+        self._value_ = label
+        self.object_type = object_type
 
-    SIGNED_IN = "User signed in"
-    SIGNED_OUT = "User signed out"
+    ADDED_USER = ("User was created", ObjectType.USER_TYPE)
+    ADDED_USER_BY_ADMIN = ("User was added by admin", ObjectType.USER_TYPE)
+    EDITED_USER = ("User was edited by admin", ObjectType.USER_TYPE)
+    DELETED_USER = ("User was deleted by admin", ObjectType.USER_TYPE)
 
-    ADDED_ITEM = "Item was added"
-    EDITED_ITEM = "Item was editted by its owner"
-    EDITED_ITEM_BY_MODERATOR = "Item was editited by moderator"
-    CHANGED_ITEM_STATE = "Item state was changed by its owner"
-    CHANGED_ITEM_STATE_BY_MODERATOR = "Item category was changed by moderator"
-    DELETED_ITEM = "Item was deleted by its owner"
-    DELETED_ITEM_BY_MODERATOR = "Item was deleted by moderator"
+    SIGNED_IN = ("User signed in", ObjectType.NONE_TYPE)
+    SIGNED_OUT = ("User signed out", ObjectType.NONE_TYPE)
 
-    ADDED_ADMIN = "User was added to the admin list"
-    PROMOTED_ADMIN = "Admin was promoted"
-    DEMOTED_ADMIN = "Admin was demoted"
-    DELETED_ADMIN = "User was deleted from the admin list"
+    ADDED_ITEM = ("Item was added", ObjectType.ITEM_TYPE)
+    EDITED_ITEM = ("Item was editted by its owner", ObjectType.ITEM_TYPE)
+    EDITED_ITEM_BY_MODERATOR = ("Item was editited by moderator", ObjectType.ITEM_TYPE)
+    CHANGED_ITEM_STATE = ("Item state was changed by its owner", ObjectType.ITEM_TYPE)
+    CHANGED_ITEM_STATE_BY_MODERATOR = ("Item category was changed by moderator", ObjectType.ITEM_TYPE)
+    DELETED_ITEM = ("Item was deleted by its owner", ObjectType.ITEM_TYPE)
+    DELETED_ITEM_BY_MODERATOR = ("Item was deleted by moderator", ObjectType.ITEM_TYPE)
+
+    ADDED_ADMIN = ("User was added to the admin list", ObjectType.USER_TYPE)
+    PROMOTED_ADMIN = ("Admin was promoted", ObjectType.USER_TYPE)
+    DEMOTED_ADMIN = ("Admin was demoted", ObjectType.USER_TYPE)
+    DELETED_ADMIN = ("User was deleted from the admin list", ObjectType.USER_TYPE)
 
 
 class Operation(db.Model):
@@ -88,3 +99,14 @@ class Operation(db.Model):
     done_by_email = db.Column(db.String(150), default = "")
     done_by_id = db.Column(db.Integer, default = 0)
     done_on_id = db.Column(db.Integer, default = 0)
+
+    def get_done_on_object(self):
+    
+        if self.action_type.object_type == ObjectType.NONE_TYPE:
+            return None
+
+        if self.action_type.object_type == ObjectType.USER_TYPE:
+            return User.query.filter(User.id==int(self.done_on_id)).one_or_none()
+
+        if self.action_type.object_type == ObjectType.ITEM_TYPE:
+            return Items.query.filter(Items.id==int(self.done_on_id)).one_or_none()
