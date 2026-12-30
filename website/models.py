@@ -112,10 +112,14 @@ class Operation(db.Model):
         if self.action_type.object_type == ObjectType.ITEM_TYPE:
             return Items.query.filter(Items.id==int(self.done_on_id)).one_or_none()
 
-    def get_done_on_name(self):
+    def get_done_on(self):
 
         object = self.get_done_on_object()
         if object:
-            return object.name
+            if object.name:
+                return object.name
+            return "#"+str(object.id)
 
-        return self.done_on_name
+        if self.done_on_name:
+            return self.done_on_name
+        return "#"+str(self.done_on_id)
